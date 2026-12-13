@@ -8,7 +8,7 @@ import { themeOptions } from "./themes";
 import "./ink.css";
 export const metadata = {
   title: {
-    default: "Aryan Singh — AI, Cybersecurity & Web Development",
+    default: "Aryan Singh | AI, Cybersecurity & Web Development",
     template: "%s · Aryan Singh",
   },
   description:
