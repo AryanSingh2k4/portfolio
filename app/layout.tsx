@@ -4,6 +4,7 @@ import "@fontsource-variable/caveat/index.css";
 import "@fontsource/permanent-marker/latin-400.css";
 import "@fontsource/ibm-plex-mono/latin-500.css";
 import { Navigation, End } from "./shell";
+import { themeOptions } from "./themes";
 import "./ink.css";
 export const metadata = {
   title: {
@@ -19,8 +20,7 @@ export default function Root({ children }: { children: React.ReactNode }) {
       <body>
         <script
           dangerouslySetInnerHTML={{
-            __html:
-              "try{const theme=document.documentElement.dataset;theme.sky=localStorage.sky==='night'?'night':'day';theme.scene=localStorage.scene==='knight'?'knight':'coder'}catch{}",
+            __html: `try{const theme=document.documentElement.dataset;theme.sky=localStorage.sky==='night'?'night':'day';theme.scene=${JSON.stringify(themeOptions)}.includes(localStorage.scene)?localStorage.scene:'coder'}catch{}`,
           }}
         />
         <Navigation />

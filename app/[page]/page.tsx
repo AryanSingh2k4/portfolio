@@ -94,14 +94,15 @@ export default async function Page({ params }: Props) {
               build websites for clients.
             </p>
             <p>
-              I’m interested in how software handles uncertainty. With CareFlow,
-              I tested whether an AI receptionist could tell when the clinic
-              documents didn’t have an answer. With ScrutiniX, I built a way to
-              check documents even if the model timed out.
+              My favorite part comes right after “it works.” That’s when I get
+              to ask, “Okay, what breaks it?” What happens when a patient asks
+              CareFlow something the clinic never wrote down? Can ScrutiniX
+              still check a document if the model times out?
             </p>
             <p>
-              Design is part of my work, too. I led a team of eight designers
-              for Model Business Summit and Zephyr in 2026.
+              I’m the kind of developer who gives the underline beneath his
+              name its own animation. In 2026, I led a team of eight designers
+              for Model Business Summit and Zephyr.
             </p>
             <Resume />
           </article>

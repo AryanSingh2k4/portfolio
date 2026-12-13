@@ -14,7 +14,10 @@ import {
   Minus,
   X,
 } from "lucide-react";
-import { commands, response, themeOptions } from "./commands";
+import { commands, notes, response } from "./commands";
+import { changeTheme } from "./shell";
+import { themeOptions } from "./themes";
+import { Check, CornerDownLeft } from "lucide-react";
 import { info } from "./data";
 import { github } from "./social";
 import "./terminal.css";
@@ -135,13 +138,18 @@ export default function Terminal() {
   const history = useRef<string[]>([]),
     index = useRef(0),
     draft = useRef(""),
-    seq = useRef(0);
+    seq = useRef(0),
+    noteIndex = useRef(0);
   const field = useRef<HTMLInputElement>(null),
     screen = useRef<HTMLDivElement>(null);
   useLayoutEffect(() => {
     const el = screen.current;
     if (el) el.scrollTop = el.scrollHeight;
   }, [entries]);
+  const [active, select] = useState("");
+  useLayoutEffect(() => {
+    select(document.documentElement.dataset.scene || "coder");
+  }, []);
   const expanded = mode === "max";
   useLayoutEffect(() => {
     if (!expanded) return;
@@ -195,7 +203,12 @@ export default function Terminal() {
     }
     let output: ReactNode = null;
     const arg = args.join(" ");
-    switch (cmd) {
+    const choice = cmd === "theme" ? arg : cmd;
+    switch (
+      themeOptions.includes(cmd) || ["themes", "day", "night"].includes(cmd)
+        ? "theme"
+        : cmd
+    ) {
       case "":
         break;
       case "pwd":
@@ -206,6 +219,13 @@ export default function Terminal() {
           .map((s, i) => String(i + 1).padStart(4) + "  " + s)
           .join("\n");
         break;
+      case "quote":
+      case "larp": {
+        const note =
+          cmd === "larp" ? notes[0] : notes[noteIndex.current++ % notes.length];
+        output = <>“{note}”</>;
+        break;
+      }
       case "neofetch":
         output = <Fetch />;
         break;
@@ -224,22 +244,50 @@ export default function Terminal() {
         output = arg ? read(resolve(cwd, arg)) : "usage: cat <filename>";
         break;
       case "theme": {
-        if (!arg) {
-          output = response("theme");
-        } else if (themeOptions.includes(arg)) {
-          document.documentElement.dataset.scene = arg;
+        if (themeOptions.includes(choice)) {
+          document.documentElement.dataset.scene = choice;
+          select(choice);
           try {
-            localStorage.scene = arg;
+            localStorage.scene = choice;
           } catch {}
-          output = "Scene selected: " + arg;
+          output = (
+            <>
+              Scene changed to <b>{choice}</b>.
+            </>
+          );
           field.current?.blur();
           setMode("normal");
+          if (location.hash === "#terminal") {
+            window.history.replaceState(
+              null,
+              "",
+              location.pathname + location.search,
+            );
+          }
           requestAnimationFrame(() => {
-            document
-              .querySelector(".cover")
-              ?.scrollIntoView({ block: "start" });
+            const cover = document.querySelector<HTMLElement>(".cover");
+            cover?.focus({ preventScroll: true });
+            cover?.scrollIntoView({ block: "start" });
           });
-        } else output = "usage: theme [knight | coder]";
+        } else if (choice === "day" || choice === "night") {
+          if ((document.documentElement.dataset.sky || "day") !== choice)
+            changeTheme();
+          output =
+            choice === "day" ? "Day mode enabled." : "Night mode enabled.";
+        } else {
+          output = (
+            <>
+              {arg ? "Unknown scene. " : ""}Choose a scene or type its name.
+              <div className="dirList sceneList">
+                {[...themeOptions, "day", "night"].map((name) => (
+                  <button key={name} onClick={() => run(name)}>
+                    {name}
+                  </button>
+                ))}
+              </div>
+            </>
+          );
+        }
         break;
       }
       default:
@@ -288,12 +336,22 @@ export default function Terminal() {
       setInput(history.current[index.current] ?? draft.current);
     }
   }
+  function shortcut(name: string) {
+    setMode("normal");
+    run(name);
+    if (!themeOptions.includes(name)) {
+      requestAnimationFrame(() =>
+        screen.current?.scrollIntoView({ block: "nearest" }),
+      );
+    }
+  }
   function close() {
     setMode("closed");
     welcome(true);
     update([]);
     cd(home);
     setInput("");
+    noteIndex.current = 0;
     history.current = [];
     draft.current = "";
     index.current = 0;
@@ -304,6 +362,51 @@ export default function Terminal() {
       className="terminalSection"
       aria-label="Interactive portfolio terminal"
     >
+      <div className="shellGuide">
+        <h2>
+          Try the terminal<span>.</span>
+        </h2>
+        <p>
+          Type a command and press <kbd>Enter</kbd>, or click one below to run
+          it.
+        </p>
+        <div className="quickCommands">
+          {[
+            ["help", "List every command"],
+            ["projects ai", "Browse my AI work"],
+            ["whoami", "Get to know me"],
+            ["quote", "Notes to self"],
+          ].map(([cmd, desc]) => (
+            <button key={cmd} onClick={() => shortcut(cmd)}>
+              <code>{cmd}</code>
+              <span>{desc}</span>
+              <CornerDownLeft size={16} />
+            </button>
+          ))}
+        </div>
+        <div className="hand">
+          Change the scene
+          <svg viewBox="0 0 110 56" aria-hidden>
+            <path d="M4 19C71 -9 60 47 42 29S93 7 100 47M84 38L101 49L106 29" />
+          </svg>
+        </div>
+        <div className="sceneChoices">
+          {themeOptions.map((name) => (
+            <button
+              key={name}
+              aria-pressed={name === active}
+              onClick={() => shortcut(name)}
+            >
+              <span
+                style={{ backgroundImage: "url(/" + name + "-thumb.webp)" }}
+              >
+                {name === active && <Check size={16} />}
+              </span>
+              {name}
+            </button>
+          ))}
+        </div>
+      </div>
       {mode === "closed" ? (
         <button className="reopen" onClick={() => setMode("normal")}>
           <Icon />
@@ -370,15 +473,9 @@ export default function Terminal() {
                 ls{listing(home)}
                 <div className="hint">
                   Type <button onClick={() => run("help")}>help</button> for
-                  commands. Switch scenes with{" "}
-                  <button onClick={() => run("theme knight")}>
-                    theme knight
-                  </button>{" "}
-                  or{" "}
-                  <button onClick={() => run("theme coder")}>
-                    theme coder
-                  </button>
-                  .
+                  commands or{" "}
+                  <button onClick={() => run("theme")}>theme</button> to choose
+                  a scene.
                 </div>
               </>
             )}

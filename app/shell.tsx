@@ -28,9 +28,11 @@ export function changeTheme() {
   if (
     document.startViewTransition &&
     !matchMedia("(prefers-reduced-motion:reduce)").matches
-  )
-    document.startViewTransition(flip);
-  else flip();
+  ) {
+    // Resizing the window can cancel the animation after the theme changes.
+    const transition = document.startViewTransition(flip);
+    void transition.ready.catch(() => {});
+  } else flip();
 }
 export function Navigation() {
   const path = usePathname(),

@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { info, skills, experience } from "./data";
 import { mail, github, linkedin } from "./social";
-import { changeTheme } from "./shell";
+import { themeOptions } from "./themes";
 
 export const commands = [
   "ls",
@@ -20,11 +20,18 @@ export const commands = [
   "contact",
   "resume",
   "theme",
+  ...themeOptions,
+  "day",
+  "night",
   "time",
+  "quote",
   "clear",
 ];
+export const notes = [
+  "the more u larp, the less u larp.",
+  "The best way to learn is to build.",
+];
 const featured = ["careflow", "sentinel", "AICTE-Scrutiny-Dashboard"];
-export const themeOptions = ["coder", "knight"];
 
 export function response(command: string) {
   switch (command) {
@@ -35,8 +42,8 @@ export function response(command: string) {
           <br />
           Try cd projects, ls, cat careflow.md or projects ai.
           <br />
-          Switch scenes with theme knight or theme coder. Use theme to toggle
-          day and night.
+          Type theme to see the scenes, or enter a name like ronin. Use day or
+          night to change the light.
           <br />
           Use ↑ and ↓ for history and Tab to complete a command.
         </>
@@ -97,11 +104,6 @@ export function response(command: string) {
           Download Aryan’s résumé (PDF) ↓
         </a>
       );
-    case "theme": {
-      const night = document.documentElement.dataset.sky !== "night";
-      changeTheme();
-      return night ? "Night mode enabled." : "Day mode enabled.";
-    }
     case "time":
       return (
         "Mumbai, India · " +

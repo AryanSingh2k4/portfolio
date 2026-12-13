@@ -9,7 +9,7 @@ import Terminal from "./terminal";
 export default function Home() {
   return (
     <>
-      <section className="cover">
+      <section className="cover" tabIndex={-1} aria-label="Introduction">
         <Scene />
         <div className="hero">
           <div className="hand lead">
@@ -57,22 +57,99 @@ export default function Home() {
         <Stories />
       </section>
       <section className="personal panel">
-        <div className="hand">A little about me</div>
-        <h2>
-          I build AI tools and web apps in Mumbai, with a focus on security.
-        </h2>
-        <div className="buttons">
-          <Link href="/about">
-            My story <ArrowUpRight />
-          </Link>
-          <Link href="/experience">
-            Experience <ArrowUpRight />
-          </Link>
-          <Link href="/skills">
-            Skills <ArrowUpRight />
-          </Link>
+        <div>
+          <div className="hand">Note to self</div>
+          <h2>
+            the more u larp,
+            <br />
+            the{" "}
+            <em>
+              less
+              <svg
+                viewBox="0 0 122 24"
+                preserveAspectRatio="none"
+                aria-hidden="true"
+              >
+                <path
+                  d="M4 15Q48 3 117 9Q78 8 35 20"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="4"
+                  strokeLinecap="round"
+                />
+              </svg>
+            </em>{" "}
+            u larp.
+          </h2>
+          <p>
+            I’m Aryan, a developer in Mumbai. My idea of a simple portfolio
+            somehow turned into a terminal that lets you summon a knight.
+          </p>
+          <div className="buttons">
+            <Link href="/about">
+              My story <ArrowUpRight />
+            </Link>
+            <Link href="/experience">
+              Experience <ArrowUpRight />
+            </Link>
+            <Link href="/skills">
+              Skills <ArrowUpRight />
+            </Link>
+          </div>
         </div>
+        <PaperPlane />
       </section>
     </>
+  );
+}
+function PaperPlane() {
+  return (
+    <svg
+      className="paperPlane"
+      viewBox="0 0 440 330"
+      fill="none"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+    >
+      <path
+        className="flightPath"
+        d="M8 280C137 343 230 219 150 185C84 157 83 284 205 224Q233 211 257 174"
+        stroke="currentColor"
+        strokeDasharray="7 10"
+        strokeWidth="2.5"
+      />
+      <g className="planeFold">
+        <g stroke="var(--pencil)" strokeWidth="3.4">
+          <path
+            d="M173 114Q270 87 412 31L355 194 290 151 259 185 256 137Z"
+            fill="var(--ink)"
+          />
+          <path
+            d="M174 114L413 30 256 137ZM270 145L412 31Q382 114 356 195Z"
+            fill="var(--pencil)"
+          />
+          <path d="M255 137L258 185 272 145 409 34M269 146l22 6M178 111 406 30" />
+          <path d="M235 148l-53 28m48-9-18 14m27 6-13 11" />
+          <path d="M335 52l-19-12m38 0-8-16m28 10 2-22M379 165l-6 23" />
+        </g>
+        <g stroke="var(--ink)" strokeWidth="2.4">
+          <path d="M243 110l42-15m-34 20 23-8m-10 11 26-12" />
+          <path
+            d="M319 126l-13 5 6 10m25-8-6 19 12-5m-9-30-18 36"
+            transform="translate(6 2) rotate(6 329 134)"
+          />
+          <path
+            d="M309 125l4 2m19 20 4-2M356 169l6-19m-12 17 4-13"
+            opacity=".65"
+          />
+        </g>
+        <path
+          d="M263 174l19-21m-16 14 9-16m-13 6 4-18"
+          stroke="var(--pencil)"
+          strokeWidth="1.4"
+        />
+      </g>
+    </svg>
   );
 }

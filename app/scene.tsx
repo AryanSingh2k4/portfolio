@@ -11,22 +11,31 @@ function blossoms(
   night: boolean,
   px: number,
   py: number,
+  sakura: boolean,
 ) {
   const scale = w / 1942;
   for (const [i, [a, b, z, tilt]] of seeds.entries()) {
-    if (i >= 62) break;
+    if (i >= (sakura ? 32 : 62)) break;
     const phase = (a + time * (0.07 + 0.065 * z)) % 1;
-    const resting = i % 8 === 0;
+    const resting = !sakura && i % 8 === 0;
     const travel = resting ? Math.min(1, phase / 0.76) : phase;
     const sway =
       Math.sin(phase * 10 + tilt * 32) * 0.029 +
       Math.sin(time * 0.9 + a * 20) * 0.017;
     const x = resting
       ? 0.846 + 0.048 * b + (0.13 + sway * 2) * (1 - travel)
-      : 0.56 + b * 0.47 - 0.15 * travel + sway;
+      : sakura
+        ? 0.72 +
+          b * 0.32 -
+          travel * 0.31 +
+          sway * 1.6 +
+          Math.sin(time * 0.55) * 0.045
+        : 0.56 + b * 0.47 - 0.15 * travel + sway;
     const y = resting
       ? 0.115 + travel * (0.282 + b * 0.058)
-      : 0.08 + 0.13 * (1 - b) + travel * 0.84;
+      : sakura
+        ? 0.06 + travel * 0.88 + 0.036 * Math.sin(a * 17 + time * 1.7)
+        : 0.08 + 0.13 * (1 - b) + travel * 0.84;
     const dx = (x - px) * w,
       dy = (y - py) * h;
     const wind =
@@ -38,11 +47,16 @@ function blossoms(
     ctx.scale(r, r * (0.22 + 0.78 * Math.abs(Math.sin(travel * 9 + a * 12))));
     ctx.globalAlpha =
       Math.min(1, phase * 9, (1 - phase) * 9) * (0.48 + 0.5 * z);
-    const count = i % 6 === 0 ? 5 : 1;
+    const count = !sakura && i % 6 === 0 ? 5 : 1;
     for (let k = 0; k < count; k++) {
       ctx.rotate((Math.PI * 2) / count);
-      ctx.fillStyle =
-        tilt > 0.52
+      ctx.fillStyle = sakura
+        ? tilt > 0.55
+          ? "#ff6332"
+          : night
+            ? "#ffaa65"
+            : "#e4451b"
+        : tilt > 0.52
           ? night
             ? "#fb3846"
             : "#f04020"
@@ -54,7 +68,7 @@ function blossoms(
       ctx.bezierCurveTo(-0.93, -0.58, -0.62, -1.72, 0.02, -1.39);
       ctx.bezierCurveTo(0.86, -1.77, 0.85, -0.34, 0, 0);
       ctx.fill();
-      ctx.strokeStyle = "#590c1b88";
+      ctx.strokeStyle = sakura ? "#551909cf" : "#590c1b88";
       ctx.lineWidth = 0.075;
       ctx.stroke();
     }
@@ -66,6 +80,69 @@ function blossoms(
     }
     ctx.restore();
   }
+}
+// Draw the bubbles in the same coordinate system as the printed flask and wick.
+function alchemy(
+  ctx: CanvasRenderingContext2D,
+  seeds: number[][],
+  w: number,
+  h: number,
+  t: number,
+  night: boolean,
+  mx: number,
+  my: number,
+) {
+  ctx.save();
+  ctx.scale(w / 1944, h / 809);
+  const mouth = 1379;
+  for (let i = 0; i < 10; i++) {
+    const [a, b, z] = seeds[i];
+    const u = (i / 10 + t * 0.17) % 1;
+    const x =
+      mouth +
+      (b - 0.5) * (7 + u * 44) +
+      Math.sin(10 * u + a * 7) * 9 * u -
+      96 * u * u;
+    const y = 438 - 200 * u;
+    const dx = x - 1944 * mx,
+      dy = y - 809 * my;
+    const push = u * Math.exp(-(dx * dx + dy * dy) / 7800);
+    const r = 2 + 5 * z;
+    ctx.save();
+    ctx.translate(x + dx * push, y + dy * push);
+    ctx.globalAlpha = Math.min(1, u * 8, (1 - u) * 4);
+    ctx.fillStyle = night ? "#c6f6a1" : "#ffe1b5";
+    ctx.strokeStyle = "#1d241d";
+    ctx.lineWidth = 1.4;
+    ctx.beginPath();
+    ctx.ellipse(
+      0,
+      0,
+      r,
+      r * (1 + 0.09 * Math.sin(t * 3 + i)),
+      a * 4,
+      0,
+      Math.PI * 2,
+    );
+    ctx.fill();
+    ctx.stroke();
+    ctx.beginPath();
+    ctx.arc(-0.3 * r, -0.34 * r, r * 0.24, 0, Math.PI * 2);
+    ctx.fillStyle = "#fff9dc";
+    ctx.fill();
+    ctx.restore();
+  }
+  if (night) {
+    ctx.translate(1114, 644);
+    const flicker = Math.sin(t * 6) + 0.4 * Math.cos(t * 13);
+    ctx.fillStyle = "#ffd879";
+    ctx.beginPath();
+    ctx.moveTo(0, 0);
+    ctx.bezierCurveTo(-9, -5, 0, -18, 4 * flicker, -28 + 3 * flicker);
+    ctx.bezierCurveTo(2, -17, 10, -4, 0, 0);
+    ctx.fill();
+  }
+  ctx.restore();
 }
 export default function Scene() {
   const ref = useRef<HTMLCanvasElement>(null);
@@ -108,8 +185,8 @@ export default function Scene() {
         h = c.clientHeight,
         d = Math.min(devicePixelRatio, 2);
       if (c.width !== Math.round(w * d) || c.height !== Math.round(h * d)) {
-        c.width = w * d;
-        c.height = h * d;
+        c.width = Math.round(w * d);
+        c.height = Math.round(h * d);
       }
       ctx.setTransform(d, 0, 0, d, 0, 0);
       ctx.clearRect(0, 0, w, h);
@@ -117,8 +194,11 @@ export default function Scene() {
         s = t * 0.001;
       vx += (mx - vx) * 0.045;
       vy += (my - vy) * 0.045;
-      if (document.documentElement.dataset.scene === "knight") {
-        blossoms(ctx, sparks, w, h, s, night, vx, vy);
+      const scene = document.documentElement.dataset.scene;
+      if (scene === "alchemist")
+        return alchemy(ctx, sparks, w, h, s, night, vx, vy);
+      if (scene === "knight" || scene === "ronin") {
+        blossoms(ctx, sparks, w, h, s, night, vx, vy, scene === "ronin");
         return;
       }
       // Motes bend around the pointer, with nearer flecks moving faster.

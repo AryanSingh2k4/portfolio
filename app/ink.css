@@ -44,6 +44,9 @@ body:after {
   background: #fe7138;
   color: #151515;
 }
+::view-transition {
+  pointer-events: none;
+}
 ::view-transition-new(root) {
   animation: eclipse 0.95s cubic-bezier(0.65, 0, 0.17, 1);
 }
@@ -120,7 +123,7 @@ header,
   justify-content: space-between;
 }
 header {
-  height: clamp(82px, 7.4vw, 130px);
+  height: clamp(72px, 5vw, 94px);
   width: 100%;
   padding: 0 var(--side);
   position: relative;
@@ -313,7 +316,7 @@ nav a:hover {
   color: var(--lit);
 }
 .hero .hand {
-  margin-bottom: 0.26em;
+  margin-bottom: 0.045em;
   rotate: -5deg;
   width: fit-content;
 }
@@ -494,57 +497,12 @@ h3 {
 .footbar {
   font-weight: 700;
 }
-.stories {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 2.2vw;
-}
-.stories article {
-  display: flex;
-  flex-direction: column;
-}
-.print {
-  isolation: isolate;
-  position: relative;
-  overflow: hidden;
-  aspect-ratio: 1.16;
-  border-radius: 13px;
-  color: white;
-  margin-bottom: 24px;
-}
-.print div {
-  position: absolute;
-  inset: -2%;
-  background: url("/stories.png") 0 center/300% auto;
-  transition: transform 0.85s cubic-bezier(0.18, 0.74, 0.37, 1);
-}
-.print:hover div {
-  transform: scale(1.12) rotate(-3deg);
-}
-.print span {
-  position: absolute;
-  display: grid;
-  place-items: center;
-  bottom: 15px;
-  right: 15px;
-  width: 46px;
-  height: 46px;
-  border-radius: 50%;
-  background: #fcf4e4;
-  color: #1e1b19;
-  transition: all 0.45s;
-}
-.print:hover span {
-  transform: rotate(45deg);
-  background: var(--lit);
-}
 small,
 sup {
   font: 500 clamp(12px, 0.9vw, 18px)/1.5 var(--type);
   letter-spacing: 0.025em;
   text-transform: uppercase;
 }
-.stories small,
 .timeline strong {
   margin-top: 12px;
   display: block;
@@ -565,26 +523,127 @@ p {
   width: 18px;
 }
 .personal {
-  padding-block: 8vw;
   background: var(--ink);
   color: var(--paper);
 }
+
+.personal {
+  --pencil: #ff8656;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 38%;
+  align-items: center;
+  padding-block: clamp(55px, 5.7vw, 120px);
+}
+[data-scene="knight"] .personal {
+  --pencil: #ff7c6e;
+}
+[data-scene="alchemist"] .personal {
+  --pencil: #addf8b;
+}
+[data-sky="night"] .personal {
+  --pencil: color-mix(in srgb, var(--lit) 62%, var(--paper));
+}
+.personal .hand {
+  color: var(--pencil);
+  font-size: clamp(29px, 2.55vw, 58px);
+  rotate: -3deg;
+}
 .personal h2 {
-  font: 550 clamp(34px, 4.5vw, 90px)/1.09 var(--big);
-  text-transform: none;
-  letter-spacing: -0.053em;
-  margin: 0.6em 0 1em;
-  max-width: 22em;
+  font: 550 clamp(41px, 5.7vw, 130px)/0.99 var(--big);
+  letter-spacing: -0.043em;
+  margin: 0.32em 0 0.5em;
+}
+.personal h2 em {
+  position: relative;
+  font-style: normal;
+}
+.personal em svg {
+  width: 115%;
+  height: 0.24em;
+  position: absolute;
+  left: -6%;
+  bottom: -0.03em;
+  color: var(--pencil);
+}
+.personal p {
+  max-width: 44ch;
+  color: inherit;
+  font-size: clamp(17px, 1.34vw, 27px);
+  line-height: 1.47;
+  opacity: 0.88;
+  margin: 0 0 1.8em;
 }
 .personal .buttons {
-  gap: 32px;
+  gap: clamp(16px, 2.2vw, 42px);
+  flex-wrap: wrap;
 }
+.personal .buttons a:hover {
+  color: var(--pencil);
+}
+.personal .paperPlane {
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+.flightPath {
+  opacity: 0.8;
+  animation: loopTrail 2s linear infinite;
+}
+.planeFold {
+  transform-origin: 67% 44%;
+  animation: floatPlane 6.5s ease-in-out infinite;
+}
+@keyframes loopTrail {
+  to {
+    stroke-dashoffset: -34;
+  }
+}
+@keyframes floatPlane {
+  0%,
+  100% {
+    translate: 0 4px;
+    rotate: -1deg;
+  }
+  50% {
+    translate: 5px -7px;
+    rotate: 3deg;
+  }
+}
+@media (max-width: 850px) {
+  .personal {
+    grid-template-columns: minmax(0, 1fr) 33%;
+  }
+}
+@media (max-width: 700px) {
+  .personal {
+    grid-template-columns: 1fr;
+    position: relative;
+  }
+  .personal h2 {
+    font-size: clamp(36px, 9.35vw, 58px);
+    margin: 0.56em 0;
+  }
+  .personal p {
+    font-size: 16px;
+    max-width: 40ch;
+  }
+  .personal .paperPlane {
+    position: absolute;
+    right: 4%;
+    top: 7%;
+    width: 27vw;
+  }
+  .personal .buttons {
+    column-gap: 15px;
+  }
+}
+
 footer {
-  padding-bottom: 2.5vw;
+  padding-block: clamp(22px, 2vw, 38px);
 }
 .invite {
-  font-size: 14vw;
-  gap: 4vw;
+  font-size: clamp(42px, 4.4vw, 84px);
+  gap: 0.3em;
 }
 .invite svg {
   color: var(--lit);
@@ -597,10 +656,9 @@ footer {
 }
 .footbar {
   border-top: 1px solid var(--rule);
-  margin-top: 5vw;
-  padding-top: 2.5vw;
+  margin-top: clamp(20px, 1.8vw, 34px);
+  padding-top: clamp(20px, 1.8vw, 32px);
 }
-.archive,
 .education {
   margin-top: 8vw;
 }
@@ -653,13 +711,10 @@ summary:hover,
 details[open] summary {
   color: var(--lit);
 }
-summary svg,
-.archive summary small {
+summary svg {
   margin-left: auto;
 }
-.archive summary svg {
-  margin: 0;
-}
+
 summary svg {
   transition: transform 0.4s;
 }
@@ -758,9 +813,7 @@ figcaption.hand {
   .hero {
     top: 40%;
   }
-  .stories {
-    gap: 18px;
-  }
+
   .btn {
     padding: 14px 18px;
   }
@@ -814,13 +867,7 @@ figcaption.hand {
   nav a {
     font: 600 32px/1.1 var(--big);
   }
-  .stories {
-    grid-template-columns: 1fr;
-    gap: 56px;
-  }
-  .print {
-    aspect-ratio: 1.6;
-  }
+
   .scroll {
     display: none;
   }
@@ -842,8 +889,7 @@ figcaption.hand {
     gap: 15px;
   }
   .inner,
-  .personal,
-  footer {
+  .personal {
     padding-block: 65px;
   }
   .inner h1,
@@ -856,7 +902,7 @@ figcaption.hand {
     --side: 6vw;
   }
   header {
-    height: 77px;
+    height: 66px;
   }
   .utilities {
     gap: 16px;
@@ -942,11 +988,9 @@ figcaption.hand {
     flex-direction: column;
     gap: 18px;
   }
-  .print {
-    aspect-ratio: 1.16;
-  }
+
   .footbar {
-    margin-top: 36px;
+    margin-top: 20px;
     padding-top: 24px;
     font-size: 13px;
   }
@@ -956,9 +1000,7 @@ figcaption.hand {
   footer {
     padding-bottom: 32px;
   }
-  .archive {
-    margin-top: 82px;
-  }
+
   .filters > div {
     gap: 5px;
   }
@@ -1026,8 +1068,9 @@ header {
   position: absolute;
   top: 0;
 }
-main > .inner:has(> h1) {
-  padding-top: calc(clamp(82px, 7.4vw, 130px) + 4vw);
+main > .inner:has(> h1),
+main > .collection {
+  padding-top: calc(clamp(72px, 5vw, 94px) + clamp(22px, 2.3vw, 44px));
 }
 .inner h1 {
   letter-spacing: -0.012em;
@@ -1146,90 +1189,82 @@ main > .inner:has(> h1) {
 [data-scene="knight"] .shellWindow {
   --accent: #ff7970;
 }
-.archive summary {
-  gap: clamp(12px, 2.4vw, 44px);
-  padding-block: 16px;
-  font-weight: 600;
+:root[data-scene="ronin"] {
+  --lit: #c03d14;
+  --paper: #fcf1e5;
+  --sky: #ffe7c4;
+  --ink: #251e23;
+  --painting: url(/ronin.webp);
+  --glow: #ff844b;
 }
-.archive summary svg {
-  flex: none;
+:root[data-scene="ronin"][data-sky="night"] {
+  --lit: #ff7041;
+  --paper: #101622;
+  --sky: #040a14;
+  --ink: #fff0de;
+  --painting: url(/ronin-night.webp);
 }
-.projectArt {
-  display: block;
-  position: relative;
-  width: clamp(82px, 8vw, 154px);
-  aspect-ratio: 1.32;
-  border-radius: 7px;
-  overflow: hidden;
-  flex-shrink: 0;
+:root[data-scene="alchemist"] {
+  --lit: #3e6338;
+  --paper: #faf1de;
+  --sky: #ffe8c9;
+  --ink: #182720;
+  --painting: url(/alchemist.webp);
+  --glow: #ace38a;
 }
-.projectArt span {
-  position: absolute;
-  inset: 50% auto auto 50%;
-  width: 104%;
-  aspect-ratio: 1;
-  transform: translate(-50%, -50%);
-  transition: transform 0.5s;
+:root[data-scene="alchemist"][data-sky="night"] {
+  --lit: #a4e68a;
+  --paper: #0a1918;
+  --sky: #030d16;
+  --ink: #fff2d8;
+  --painting: url(/alchemist-night.webp);
 }
-.archive summary:hover .projectArt span {
-  transform: translate(-50%, -50%) scale(1.06);
+:is([data-scene="alchemist"], [data-scene="ronin"])
+  :is(.sunset, .midnight, figure div) {
+  background-image: var(--painting);
 }
-.archive details[open] .projectArt {
-  width: min(22vw, 320px);
-  aspect-ratio: 1;
+:is([data-scene="alchemist"], [data-scene="ronin"]) .scroll svg {
+  color: var(--glow);
 }
-.archiveInfo {
-  display: grid;
-  gap: 16px;
+:is([data-scene="alchemist"], [data-scene="ronin"]) .btn:not(.ghost) svg {
+  color: var(--glow);
 }
-.archiveInfo p {
-  margin: 0;
+:is([data-scene="alchemist"], [data-scene="ronin"])[data-sky="night"]
+  .btn:not(.ghost)
+  svg {
+  color: var(--paper);
 }
-@media (min-width: 901px) {
-  .archive details[open] summary {
-    align-items: flex-start;
-  }
-  .archive details[open] summary svg,
-  .archive details[open] summary small {
-    margin-top: 10px;
-  }
-  .archiveInfo {
-    margin-left: calc(min(22vw, 320px) + clamp(12px, 2.4vw, 44px));
-    margin-top: calc(5vw - min(22vw, 320px));
-    min-height: calc(min(22vw, 320px) - 5vw);
-    align-content: start;
+:is([data-scene="alchemist"], [data-scene="ronin"]) .btn:not(.ghost):hover svg {
+  color: inherit;
+}
+:is([data-scene="alchemist"], [data-scene="ronin"]) .shellWindow {
+  --accent: var(--glow);
+}
+:is([data-scene="alchemist"], [data-scene="ronin"])
+  :is(.btn:not(.ghost), .talk):hover {
+  background: var(--lit);
+  color: var(--paper);
+}
+/* The sketched scenes share a circular backdrop. Preserve its aspect ratio. */
+:is([data-scene="alchemist"], [data-scene="ronin"]) .land {
+  aspect-ratio: 1944/809;
+  height: auto;
+}
+:is([data-scene="alchemist"], [data-scene="ronin"]) :is(.sunset, .midnight) {
+  mask-image: linear-gradient(transparent, #000 17%);
+}
+@media (min-width: 701px) and (min-aspect-ratio: 11/10) {
+  :is([data-scene="alchemist"], [data-scene="ronin"]) .land {
+    width: clamp(100%, 216svh, 124%);
+    left: 80%;
+    transform: translateX(-80%);
   }
 }
-@media (max-width: 900px) {
-  .archive details[open] .projectArt {
-    width: min(33vw, 245px);
-  }
-}
-@media (max-width: 600px) {
-  .archive summary {
-    font-size: clamp(20px, 5.7vw, 30px);
-    letter-spacing: -0.025em;
-  }
-  .archive summary small {
-    display: none;
-  }
-  .archive summary svg {
-    margin-left: auto;
-    width: 18px;
-  }
-  .archive details[open] summary {
-    flex-wrap: wrap;
-    justify-content: center;
-  }
-  .archive details[open] .projectArt {
-    width: 100%;
-    max-width: 360px;
-    flex-basis: 100%;
-  }
-  .archive details[open] summary > span:nth-child(2) {
-    width: 80%;
-  }
-  .archive details[open] summary svg {
-    margin-left: auto;
+@media (max-width: 450px) {
+  :is([data-scene="alchemist"], [data-scene="ronin"]) .land {
+    width: clamp(220vw, 146svh, 274vw);
+    left: 64%;
+    transform: translateX(-79%);
+    max-height: none;
   }
 }
