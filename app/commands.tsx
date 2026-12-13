@@ -24,6 +24,7 @@ export const commands = [
   "clear",
 ];
 const featured = ["careflow", "sentinel", "AICTE-Scrutiny-Dashboard"];
+export const themeOptions = ["coder", "knight"];
 
 export function response(command: string) {
   switch (command) {
@@ -33,6 +34,9 @@ export function response(command: string) {
           {commands.join("  ")}
           <br />
           Try cd projects, ls, cat careflow.md or projects ai.
+          <br />
+          Switch scenes with theme knight or theme coder. Use theme to toggle
+          day and night.
           <br />
           Use ↑ and ↓ for history and Tab to complete a command.
         </>
@@ -96,7 +100,7 @@ export function response(command: string) {
     case "theme": {
       const night = document.documentElement.dataset.sky !== "night";
       changeTheme();
-      return night ? "Night shift in Mumbai." : "Back to golden hour.";
+      return night ? "Night mode enabled." : "Day mode enabled.";
     }
     case "time":
       return (

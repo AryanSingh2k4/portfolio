@@ -1,5 +1,72 @@
 "use client";
 import { useRef, useEffect } from "react";
+
+// Coordinates follow the illustrated canopy and the knight's right shoulder.
+function blossoms(
+  ctx: CanvasRenderingContext2D,
+  seeds: number[][],
+  w: number,
+  h: number,
+  time: number,
+  night: boolean,
+  px: number,
+  py: number,
+) {
+  const scale = w / 1942;
+  for (const [i, [a, b, z, tilt]] of seeds.entries()) {
+    if (i >= 62) break;
+    const phase = (a + time * (0.07 + 0.065 * z)) % 1;
+    const resting = i % 8 === 0;
+    const travel = resting ? Math.min(1, phase / 0.76) : phase;
+    const sway =
+      Math.sin(phase * 10 + tilt * 32) * 0.029 +
+      Math.sin(time * 0.9 + a * 20) * 0.017;
+    const x = resting
+      ? 0.846 + 0.048 * b + (0.13 + sway * 2) * (1 - travel)
+      : 0.56 + b * 0.47 - 0.15 * travel + sway;
+    const y = resting
+      ? 0.115 + travel * (0.282 + b * 0.058)
+      : 0.08 + 0.13 * (1 - b) + travel * 0.84;
+    const dx = (x - px) * w,
+      dy = (y - py) * h;
+    const wind =
+      Math.exp(-(dx * dx + dy * dy) / 12000) * (resting ? 1 - travel : 1);
+    ctx.save();
+    ctx.translate(w * x + dx * wind, h * y + dy * wind);
+    ctx.rotate(tilt * 6 + travel * (4 + z * 9));
+    const r = (3 + z * z * 9) * scale;
+    ctx.scale(r, r * (0.22 + 0.78 * Math.abs(Math.sin(travel * 9 + a * 12))));
+    ctx.globalAlpha =
+      Math.min(1, phase * 9, (1 - phase) * 9) * (0.48 + 0.5 * z);
+    const count = i % 6 === 0 ? 5 : 1;
+    for (let k = 0; k < count; k++) {
+      ctx.rotate((Math.PI * 2) / count);
+      ctx.fillStyle =
+        tilt > 0.52
+          ? night
+            ? "#fb3846"
+            : "#f04020"
+          : night
+            ? "#c51431"
+            : "#b11715";
+      ctx.beginPath();
+      ctx.moveTo(0, 0);
+      ctx.bezierCurveTo(-0.93, -0.58, -0.62, -1.72, 0.02, -1.39);
+      ctx.bezierCurveTo(0.86, -1.77, 0.85, -0.34, 0, 0);
+      ctx.fill();
+      ctx.strokeStyle = "#590c1b88";
+      ctx.lineWidth = 0.075;
+      ctx.stroke();
+    }
+    if (count > 1) {
+      ctx.fillStyle = "#522024";
+      ctx.beginPath();
+      ctx.arc(0, 0, 0.29, 0, Math.PI * 2);
+      ctx.fill();
+    }
+    ctx.restore();
+  }
+}
 export default function Scene() {
   const ref = useRef<HTMLCanvasElement>(null);
   useEffect(() => {
@@ -50,6 +117,10 @@ export default function Scene() {
         s = t * 0.001;
       vx += (mx - vx) * 0.045;
       vy += (my - vy) * 0.045;
+      if (document.documentElement.dataset.scene === "knight") {
+        blossoms(ctx, sparks, w, h, s, night, vx, vy);
+        return;
+      }
       // Motes bend around the pointer, with nearer flecks moving faster.
       for (const [a, b, z, f] of sparks) {
         const x = ((a + s * (0.009 + 0.029 * z)) % 1) * w,

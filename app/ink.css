@@ -9,7 +9,7 @@
   --muted: #554e46;
   --rule: #201a1938;
   --side: 6.4vw;
-  --big: "Anton", Impact, sans-serif;
+  --big: "EB Garamond Variable", Georgia, serif;
   --pen: "Caveat Variable", cursive;
   --type: "IBM Plex Mono", monospace;
   scroll-behavior: smooth;
@@ -349,27 +349,26 @@ figure {
 h1,
 h2,
 .invite {
-  font: 400 clamp(70px, 9vw, 220px)/1.07 var(--big);
-  text-transform: uppercase;
-  letter-spacing: -0.021em;
+  font: 600 clamp(70px, 9vw, 220px)/1.07 var(--big);
+  letter-spacing: -0.055em;
 }
 h1 {
   overflow: hidden;
   white-space: nowrap;
-  padding: 0.05em 0.06em 0.06em 0;
+  padding: 0.05em 0 0.12em 0;
 }
 .letter {
   display: inline-block;
 }
 .hero h1 {
-  font-size: 9.05vw;
+  font-size: 9.45vw;
   line-height: 1.05;
   margin-left: -0.025em;
 }
 .slash {
   width: 21vw;
   height: 1.6vw;
-  margin: -0.6vw 0 0 22vw;
+  margin: -0.12vw 0 0 24vw;
   display: block;
   color: var(--lit);
   overflow: visible;
@@ -483,6 +482,8 @@ h2 {
   font-size: clamp(46px, 5.9vw, 140px);
 }
 h3 {
+  font-family: var(--big);
+  font-weight: 600;
   font-size: clamp(28px, 2.7vw, 64px);
   letter-spacing: -0.05em;
   line-height: 1.12;
@@ -569,7 +570,7 @@ p {
   color: var(--paper);
 }
 .personal h2 {
-  font: 650 clamp(34px, 4.5vw, 90px)/1.09 "DM Sans Variable";
+  font: 550 clamp(34px, 4.5vw, 90px)/1.09 var(--big);
   text-transform: none;
   letter-spacing: -0.053em;
   margin: 0.6em 0 1em;
@@ -634,6 +635,7 @@ details,
   border-top: 1px solid var(--rule);
 }
 summary {
+  font-family: var(--big);
   cursor: pointer;
   list-style: none;
   display: flex;
@@ -810,8 +812,7 @@ figcaption.hand {
     animation: unfold 0.38s;
   }
   nav a {
-    font: 400 32px/1.1 var(--big);
-    text-transform: uppercase;
+    font: 600 32px/1.1 var(--big);
   }
   .stories {
     grid-template-columns: 1fr;
@@ -1065,12 +1066,170 @@ main > .inner:has(> h1) {
   }
 }
 /* Keep the sun round on taller laptop screens. Anchor the headphones at 80%. */
-@media (min-width:901px) and (min-aspect-ratio:11/10) {
+@media (min-width: 901px) and (min-aspect-ratio: 11/10) {
   .land {
     width: clamp(100%, 194svh, 125%);
     height: auto;
     aspect-ratio: 1942 / 809;
     left: 80%;
     transform: translateX(-80%);
+  }
+}
+
+/* The illustration choice and the light setting are independent. */
+:root[data-scene="knight"] {
+  --lit: #b92820;
+  --paper: #faf1e0;
+  --sky: #ffebcc;
+  --ink: #271e1c;
+}
+:root[data-scene="knight"][data-sky="night"] {
+  --lit: #ff6267;
+  --paper: #10151e;
+  --sky: #040b13;
+  --ink: #f6efe3;
+}
+[data-scene="knight"] .sunset {
+  background-image:
+    linear-gradient(90deg, #ffebcc99, transparent 60%), url(/knight.webp);
+}
+[data-scene="knight"] .midnight {
+  background-image: url(/knight-night.webp);
+}
+[data-scene="knight"] .sunset,
+[data-scene="knight"] .midnight {
+  mask-image: linear-gradient(transparent, #000 17%);
+}
+@media (min-width: 701px) and (min-aspect-ratio: 11/10) {
+  [data-scene="knight"] .land {
+    height: 100%;
+    width: clamp(104%, 204svh, 124%);
+    left: 81%;
+    transform: translateX(-81%);
+  }
+  [data-scene="knight"] .sunset,
+  [data-scene="knight"] .midnight {
+    mask-image: none;
+  }
+  [data-scene="knight"] .scene:after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background:
+      linear-gradient(
+        var(--sky),
+        color-mix(in srgb, var(--sky) 90%, transparent) 9%,
+        transparent 23%
+      ),
+      radial-gradient(
+        ellipse 65% 70% at 5% 21%,
+        var(--sky) 69%,
+        transparent 92%
+      );
+    pointer-events: none;
+  }
+}
+[data-scene="knight"] figure div {
+  background-image: url(/knight.webp);
+}
+[data-scene="knight"][data-sky="night"] figure div {
+  background-image: url(/knight-night.webp);
+}
+[data-scene="knight"] .btn:hover:not(.ghost),
+[data-scene="knight"] .talk:hover {
+  background: #ab241f;
+  color: #fff8ea;
+}
+[data-scene="knight"] .scroll svg {
+  color: #ff746e;
+}
+[data-scene="knight"] .shellWindow {
+  --accent: #ff7970;
+}
+.archive summary {
+  gap: clamp(12px, 2.4vw, 44px);
+  padding-block: 16px;
+  font-weight: 600;
+}
+.archive summary svg {
+  flex: none;
+}
+.projectArt {
+  display: block;
+  position: relative;
+  width: clamp(82px, 8vw, 154px);
+  aspect-ratio: 1.32;
+  border-radius: 7px;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+.projectArt span {
+  position: absolute;
+  inset: 50% auto auto 50%;
+  width: 104%;
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+  transition: transform 0.5s;
+}
+.archive summary:hover .projectArt span {
+  transform: translate(-50%, -50%) scale(1.06);
+}
+.archive details[open] .projectArt {
+  width: min(22vw, 320px);
+  aspect-ratio: 1;
+}
+.archiveInfo {
+  display: grid;
+  gap: 16px;
+}
+.archiveInfo p {
+  margin: 0;
+}
+@media (min-width: 901px) {
+  .archive details[open] summary {
+    align-items: flex-start;
+  }
+  .archive details[open] summary svg,
+  .archive details[open] summary small {
+    margin-top: 10px;
+  }
+  .archiveInfo {
+    margin-left: calc(min(22vw, 320px) + clamp(12px, 2.4vw, 44px));
+    margin-top: calc(5vw - min(22vw, 320px));
+    min-height: calc(min(22vw, 320px) - 5vw);
+    align-content: start;
+  }
+}
+@media (max-width: 900px) {
+  .archive details[open] .projectArt {
+    width: min(33vw, 245px);
+  }
+}
+@media (max-width: 600px) {
+  .archive summary {
+    font-size: clamp(20px, 5.7vw, 30px);
+    letter-spacing: -0.025em;
+  }
+  .archive summary small {
+    display: none;
+  }
+  .archive summary svg {
+    margin-left: auto;
+    width: 18px;
+  }
+  .archive details[open] summary {
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+  .archive details[open] .projectArt {
+    width: 100%;
+    max-width: 360px;
+    flex-basis: 100%;
+  }
+  .archive details[open] summary > span:nth-child(2) {
+    width: 80%;
+  }
+  .archive details[open] summary svg {
+    margin-left: auto;
   }
 }

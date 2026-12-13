@@ -1,4 +1,4 @@
-import "@fontsource/anton/latin-400.css";
+import "@fontsource-variable/eb-garamond/index.css";
 import "@fontsource-variable/dm-sans/index.css";
 import "@fontsource-variable/caveat/index.css";
 import "@fontsource/permanent-marker/latin-400.css";
@@ -20,7 +20,7 @@ export default function Root({ children }: { children: React.ReactNode }) {
         <script
           dangerouslySetInnerHTML={{
             __html:
-              "try{document.documentElement.dataset.sky=localStorage.sky||'day'}catch{}",
+              "try{const theme=document.documentElement.dataset;theme.sky=localStorage.sky==='night'?'night':'day';theme.scene=localStorage.scene==='knight'?'knight':'coder'}catch{}",
           }}
         />
         <Navigation />

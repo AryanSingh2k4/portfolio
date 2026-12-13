@@ -4,6 +4,7 @@ import repos from "../repos.json";
 import { info } from "../data";
 import { Links } from "../stories";
 import { Search, Plus } from "lucide-react";
+import ProjectArt from "./project-art";
 export default function Archive() {
   const [q, set] = useState(""),
     [filter, pick] = useState("All");
@@ -41,15 +42,17 @@ export default function Archive() {
         </label>
       </div>
       {items.map((r) => {
-        const [name, category, desc] = info[r.name];
+        const [name, category, desc, stack] = info[r.name];
         return (
           <details key={r.name} name="archive">
             <summary>
-              {name}
+              <ProjectArt id={r.name} />
+              <span>{name}</span>
               <small>{category}</small>
               <Plus />
             </summary>
-            <div>
+            <div className="archiveInfo">
+              <small>{stack || r.language || category}</small>
               {desc && <p>{desc}</p>}
               <Links item={r} />
             </div>

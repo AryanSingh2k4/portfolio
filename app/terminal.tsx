@@ -14,7 +14,7 @@ import {
   Minus,
   X,
 } from "lucide-react";
-import { commands, response } from "./commands";
+import { commands, response, themeOptions } from "./commands";
 import { info } from "./data";
 import { github } from "./social";
 import "./terminal.css";
@@ -168,7 +168,8 @@ export default function Terminal() {
             onClick={() =>
               run(
                 (name.endsWith("/") ? "ls " : "cat ") +
-                  display(path) + "/" +
+                  display(path) +
+                  "/" +
                   name,
               )
             }
@@ -222,6 +223,25 @@ export default function Terminal() {
       case "cat":
         output = arg ? read(resolve(cwd, arg)) : "usage: cat <filename>";
         break;
+      case "theme": {
+        if (!arg) {
+          output = response("theme");
+        } else if (themeOptions.includes(arg)) {
+          document.documentElement.dataset.scene = arg;
+          try {
+            localStorage.scene = arg;
+          } catch {}
+          output = "Scene selected: " + arg;
+          field.current?.blur();
+          setMode("normal");
+          requestAnimationFrame(() => {
+            document
+              .querySelector(".cover")
+              ?.scrollIntoView({ block: "start" });
+          });
+        } else output = "usage: theme [knight | coder]";
+        break;
+      }
       default:
         output = commands.includes(cmd)
           ? response(key)
@@ -244,11 +264,14 @@ export default function Terminal() {
         start = input.slice(0, split);
       const prefix = token.slice(0, token.lastIndexOf("/") + 1);
       const dir = resolve(cwd, prefix);
-      const options = split
-        ? [home, directory].includes(dir)
-          ? contents(dir).map((s) => prefix + s)
-          : []
-        : commands;
+      const options =
+        start.toLowerCase() === "theme "
+          ? themeOptions
+          : split
+            ? [home, directory].includes(dir)
+              ? contents(dir).map((s) => prefix + s)
+              : []
+            : commands;
       const matches = options.filter((s) => s.startsWith(token));
       if (matches.length === 1 && token !== matches[0]) {
         e.preventDefault();
@@ -347,7 +370,15 @@ export default function Terminal() {
                 ls{listing(home)}
                 <div className="hint">
                   Type <button onClick={() => run("help")}>help</button> for
-                  commands or select a file above.
+                  commands. Switch scenes with{" "}
+                  <button onClick={() => run("theme knight")}>
+                    theme knight
+                  </button>{" "}
+                  or{" "}
+                  <button onClick={() => run("theme coder")}>
+                    theme coder
+                  </button>
+                  .
                 </div>
               </>
             )}
