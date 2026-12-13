@@ -1,0 +1,124 @@
+import { experience, skills } from "../data";
+import { CopyEmail, Location, Resume } from "../shell";
+import { Socials, mail } from "../social";
+import Title from "../title";
+import Scene from "../scene";
+import { ArrowUpRight, Plus } from "lucide-react";
+import { notFound } from "next/navigation";
+const names = {
+  about: "About me",
+  experience: "Experience",
+  skills: "Skills",
+  contact: "Contact",
+};
+type Props = { params: Promise<{ page: keyof typeof names }> };
+export function generateStaticParams() {
+  return Object.keys(names).map((page) => ({ page }));
+}
+export async function generateMetadata({ params }: Props) {
+  return { title: names[(await params).page] };
+}
+export default async function Page({ params }: Props) {
+  const { page } = await params;
+  if (!Object.hasOwn(names, page)) notFound();
+  if (page === "contact")
+    return (
+      <section className="cover contact">
+        <Scene />
+        <div className="hero">
+          <div className="hand lead">Have a project in mind?</div>
+          <Title text="Let’s talk" />
+          <a className="email lead" href={"mailto:" + mail}>
+            {mail}
+          </a>
+          <div className="buttons lead">
+            <a className="btn" href={"mailto:" + mail}>
+              Write to me <ArrowUpRight />
+            </a>
+            <CopyEmail />
+          </div>
+        </div>
+        <div className="strip">
+          <Socials />
+          <Location />
+        </div>
+      </section>
+    );
+  return (
+    <section className={"inner " + page}>
+      <Title text={names[page]} />
+      {page === "experience" && (
+        <div className="timeline">
+          {experience.map(([dates, org, title, body]) => (
+            <article className="panel" key={org}>
+              <small>{dates}</small>
+              <div>
+                <h3>{org}</h3>
+                <strong>{title}</strong>
+                <p>{body}</p>
+              </div>
+            </article>
+          ))}
+          <Resume />
+        </div>
+      )}
+      {page === "skills" && (
+        <div className="toolkit">
+          {skills.map(([name, list], i) => (
+            <details key={name} open={i === 0} className="panel">
+              <summary>
+                <small>0{i + 1}</small>
+                {name}
+                <Plus />
+              </summary>
+              <div>
+                {list.split(",").map((tool) => (
+                  <span key={tool}>{tool}</span>
+                ))}
+              </div>
+            </details>
+          ))}
+        </div>
+      )}
+      {page === "about" && (
+        <div className="story">
+          <figure className="lead">
+            <div />
+            <figcaption className="hand">Mumbai, India</figcaption>
+          </figure>
+          <article className="lead">
+            <h3>Hi, I’m Aryan.</h3>
+            <p>
+              I’m a full-stack developer and computer science student in the
+              Mumbai area. I run technical operations at Phasecor Healthcare and
+              build websites for clients.
+            </p>
+            <p>
+              I’m interested in how software handles uncertainty. With CareFlow,
+              I tested whether an AI receptionist could tell when the clinic
+              documents didn’t have an answer. With ScrutiniX, I built a way to
+              check documents even if the model timed out.
+            </p>
+            <p>
+              Design is part of my work, too. I led a team of eight designers
+              for Model Business Summit and Zephyr in 2026.
+            </p>
+            <Resume />
+          </article>
+          <div className="panel education">
+            <h2>
+              Education<span>.</span>
+            </h2>
+            <h3>Lokmanya Tilak College of Engineering</h3>
+            <p>
+              B.E. in Computer Science and Engineering, specializing in IoT and
+              Cyber Security including Blockchain Technology · Expected 2027
+            </p>
+            <h3>Model College of Science and Commerce</h3>
+            <p>Higher Secondary Education · 2020–2022</p>
+          </div>
+        </div>
+      )}
+    </section>
+  );
+}

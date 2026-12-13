@@ -1,5 +1,10 @@
 {
-  "rewrites": [
-    { "source": "/(.*)", "destination": "/index.html" }
+  "framework": "nextjs",
+  "redirects": [
+    {
+      "source": "/Aryan_Singh_Resume.pdf",
+      "destination": "/Aryan-Singh-Resume.pdf",
+      "permanent": false
+    }
   ]
 }

@@ -1,0 +1,32 @@
+import "@fontsource/anton/latin-400.css";
+import "@fontsource-variable/dm-sans/index.css";
+import "@fontsource-variable/caveat/index.css";
+import "@fontsource/permanent-marker/latin-400.css";
+import "@fontsource/ibm-plex-mono/latin-500.css";
+import { Navigation, End } from "./shell";
+import "./ink.css";
+export const metadata = {
+  title: {
+    default: "Aryan Singh — AI, Cybersecurity & Web Development",
+    template: "%s · Aryan Singh",
+  },
+  description:
+    "Mumbai-based full-stack developer building AI applications, cybersecurity tools and web platforms.",
+};
+export default function Root({ children }: { children: React.ReactNode }) {
+  return (
+    <html lang="en" suppressHydrationWarning data-scroll-behavior="smooth">
+      <body>
+        <script
+          dangerouslySetInnerHTML={{
+            __html:
+              "try{document.documentElement.dataset.sky=localStorage.sky||'day'}catch{}",
+          }}
+        />
+        <Navigation />
+        {children}
+        <End />
+      </body>
+    </html>
+  );
+}
