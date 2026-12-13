@@ -27,10 +27,6 @@ export const commands = [
   "quote",
   "clear",
 ];
-export const notes = [
-  "the more u larp, the less u larp.",
-  "The best way to learn is to build.",
-];
 const featured = ["careflow", "sentinel", "AICTE-Scrutiny-Dashboard"];
 
 export function response(command: string) {
@@ -52,8 +48,8 @@ export function response(command: string) {
     case "whoami":
       return (
         <>
-          I’m Aryan Singh, a full-stack developer in Mumbai working on AI,
-          cybersecurity and web apps. <Link href="/about">About me ↗</Link>
+          I’m Aryan Singh, a full-stack developer working on AI, cybersecurity,
+          and web apps. <Link href="/about">About me ↗</Link>
         </>
       );
     case "skills":
@@ -81,6 +77,8 @@ export function response(command: string) {
     case "contact":
       return (
         <>
+          <Link href="/contact">Write to me ↗</Link>
+          <br />
           <a href={"mailto:" + mail}>{mail}</a>
           <br />
           <a href={github} target="_blank">
@@ -106,7 +104,7 @@ export function response(command: string) {
       );
     case "time":
       return (
-        "Mumbai, India · " +
+        "Local time · " +
         new Date().toLocaleTimeString("en-IN", { timeZone: "Asia/Kolkata" }) +
         " IST"
       );

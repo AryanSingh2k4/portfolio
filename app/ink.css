@@ -380,8 +380,7 @@ h1 {
   stroke-width: 6;
   animation-delay: 0.8s;
 }
-.role,
-.email {
+.role {
   display: flex;
   align-items: center;
   gap: 0.68em;
@@ -525,9 +524,6 @@ p {
 .personal {
   background: var(--ink);
   color: var(--paper);
-}
-
-.personal {
   --pencil: #ff8656;
   display: grid;
   grid-template-columns: minmax(0, 1fr) 38%;
@@ -620,7 +616,7 @@ p {
     position: relative;
   }
   .personal h2 {
-    font-size: clamp(36px, 9.35vw, 58px);
+    font-size: clamp(30px, 9.35vw, 58px);
     margin: 0.56em 0;
   }
   .personal p {
@@ -787,11 +783,6 @@ figcaption.hand {
 .education h3 {
   margin-top: 1.4em;
 }
-.email {
-  font-size: 2.05vw;
-  width: fit-content;
-  border-bottom: 1px solid;
-}
 @media (max-width: 1120px) {
   :root {
     --side: 5vw;
@@ -839,8 +830,7 @@ figcaption.hand {
     width: 27vw;
     margin-left: 30vw;
   }
-  .role,
-  .email {
+  .role {
     font-size: 2.3vw;
   }
 }
@@ -950,13 +940,9 @@ figcaption.hand {
     height: 3vw;
     margin-left: 42vw;
   }
-  .role,
-  .email {
+  .role {
     font-size: clamp(15px, 4.15vw, 24px);
     gap: 0.51em;
-  }
-  .email {
-    font-size: 5.4vw;
   }
   .buttons {
     gap: 12px;

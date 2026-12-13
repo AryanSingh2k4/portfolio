@@ -6,6 +6,7 @@ import Title from "./title";
 import Scene from "./scene";
 import { Stories } from "./stories";
 import Terminal from "./terminal";
+import { larpNote } from "./notes";
 export default function Home() {
   return (
     <>
@@ -60,11 +61,11 @@ export default function Home() {
         <div>
           <div className="hand">Note to self</div>
           <h2>
-            the more u larp,
+            {larpNote.opening}
             <br />
             the{" "}
             <em>
-              less
+              {larpNote.emphasis}
               <svg
                 viewBox="0 0 122 24"
                 preserveAspectRatio="none"
@@ -79,11 +80,11 @@ export default function Home() {
                 />
               </svg>
             </em>{" "}
-            u larp.
+            {larpNote.ending}
           </h2>
           <p>
-            I’m Aryan, a developer in Mumbai. My idea of a simple portfolio
-            somehow turned into a terminal that lets you summon a knight.
+            I set out to build a simple portfolio. Somewhere along the way, I
+            added a terminal that lets you summon a knight.
           </p>
           <div className="buttons">
             <Link href="/about">

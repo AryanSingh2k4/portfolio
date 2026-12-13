@@ -1,9 +1,11 @@
 import { experience, skills } from "../data";
-import { CopyEmail, Location, Resume } from "../shell";
+import { CopyEmail, Resume } from "../shell";
+import ContactForm from "../contact-form";
+import { motto } from "../notes";
 import { Socials, mail } from "../social";
 import Title from "../title";
 import Scene from "../scene";
-import { ArrowUpRight, Plus } from "lucide-react";
+import { Plus } from "lucide-react";
 import { notFound } from "next/navigation";
 const names = {
   about: "About me",
@@ -25,22 +27,22 @@ export default async function Page({ params }: Props) {
     return (
       <section className="cover contact">
         <Scene />
-        <div className="hero">
-          <div className="hand lead">Have a project in mind?</div>
-          <Title text="Let’s talk" />
-          <a className="email lead" href={"mailto:" + mail}>
-            {mail}
-          </a>
-          <div className="buttons lead">
-            <a className="btn" href={"mailto:" + mail}>
-              Write to me <ArrowUpRight />
-            </a>
-            <CopyEmail />
+        <div className="correspondence">
+          <div className="hand lead">
+            Have a project in mind?
+            <svg viewBox="0 0 110 56" aria-hidden="true">
+              <path d="M4 19C71 -9 60 47 42 29S93 7 100 47M84 38L101 49L106 29" />
+            </svg>
           </div>
+          <Title text="Let’s talk" />
+          <ContactForm />
         </div>
         <div className="strip">
           <Socials />
-          <Location />
+          <div className="directLine">
+            <a href={"mailto:" + mail}>{mail}</a>
+            <CopyEmail />
+          </div>
         </div>
       </section>
     );
@@ -84,14 +86,14 @@ export default async function Page({ params }: Props) {
         <div className="story">
           <figure className="lead">
             <div />
-            <figcaption className="hand">Mumbai, India</figcaption>
+            <figcaption className="hand" lang="la">{motto}</figcaption>
           </figure>
           <article className="lead">
             <h3>Hi, I’m Aryan.</h3>
             <p>
-              I’m a full-stack developer and computer science student in the
-              Mumbai area. I run technical operations at Phasecor Healthcare and
-              build websites for clients.
+              I’m a full-stack developer and computer science student. I run
+              technical operations at Phasecor Healthcare and build websites
+              for clients.
             </p>
             <p>
               My favorite part comes right after “it works.” That’s when I get
@@ -115,8 +117,6 @@ export default async function Page({ params }: Props) {
               B.E. in Computer Science and Engineering, specializing in IoT and
               Cyber Security including Blockchain Technology · Expected 2027
             </p>
-            <h3>Model College of Science and Commerce</h3>
-            <p>Higher Secondary Education · 2020–2022</p>
           </div>
         </div>
       )}

@@ -1,0 +1,267 @@
+.cover.contact {
+  height: auto;
+  min-height: 100svh;
+  display: flex;
+  align-items: center;
+  padding: clamp(108px, 8vw, 160px) var(--side) clamp(116px, 9vw, 190px);
+}
+.contact .scene {
+  z-index: -2;
+}
+.contact::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: -1;
+  background: linear-gradient(
+    90deg,
+    color-mix(in srgb, var(--sky) 76%, transparent) 42%,
+    transparent 57%
+  );
+  mask-image: linear-gradient(#000 0% 76%, transparent 96%);
+}
+.correspondence {
+  width: clamp(455px, 41vw, 760px);
+}
+.correspondence .hand {
+  font-size: clamp(27px, 2.25vw, 49px);
+  rotate: -3deg;
+  width: fit-content;
+}
+.correspondence h1 {
+  font-size: clamp(79px, 7.1vw, 163px);
+  line-height: 1;
+  margin: 0.07em 0 0.16em -0.025em;
+}
+.letterForm {
+  display: grid;
+  grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+  column-gap: clamp(24px, 2vw, 46px);
+  row-gap: clamp(23px, 1.8vw, 42px);
+  position: relative;
+  font-size: clamp(15px, 1.05vw, 21px);
+  font-weight: 690;
+}
+.letterForm label {
+  display: block;
+  position: relative;
+}
+.letterForm label::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: var(--lit);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.35s cubic-bezier(0.16, 0.75, 0.38, 1);
+}
+.letterForm label:focus-within::after {
+  transform: scaleX(1);
+}
+.letterForm :is(input, textarea) {
+  display: block;
+  background: none;
+  border: 0;
+  border-bottom: 1px solid color-mix(in srgb, var(--ink) 50%, transparent);
+  color: inherit;
+  border-radius: 0;
+  width: 100%;
+  padding: 0.5em 0 0.62em;
+  margin: 0;
+  font: inherit;
+  font-size: clamp(16px, 1.16vw, 23px);
+  font-weight: 460;
+  line-height: 1.45;
+  caret-color: var(--lit);
+  outline: none;
+}
+.letterForm ::placeholder {
+  opacity: 1;
+  color: color-mix(in srgb, var(--ink) 65%, var(--sky));
+}
+.letterForm textarea {
+  resize: vertical;
+  min-height: 5em;
+  max-height: 14em;
+}
+.messageField,
+.letterActions {
+  grid-column: 1/-1;
+}
+.letterActions {
+  display: flex;
+  align-items: center;
+  gap: clamp(19px, 2.2vw, 46px);
+  flex-wrap: wrap;
+  margin-top: 0.32em;
+}
+.letterActions .btn:hover svg {
+  transform: translate(3px, -3px) rotate(5deg);
+}
+.copyMessage {
+  font-size: 0.98em;
+  min-height: 42px;
+  gap: 0.55em;
+}
+.letterStatus {
+  position: absolute;
+  top: calc(100% + 12px);
+  left: 0;
+  right: 0;
+  font-size: 0.95em;
+  font-weight: 550;
+  line-height: 1.42;
+  overflow-wrap: anywhere;
+}
+.letterStatus:not(:empty) {
+  animation: unfold 0.3s ease-out;
+  background: var(--sky);
+  padding: 8px 12px;
+  border-left: 3px solid var(--lit);
+}
+.contact .strip {
+  left: 0;
+  background: linear-gradient(transparent, #100e0db5 73%);
+}
+.directLine {
+  display: flex;
+  align-items: center;
+  font-size: clamp(14px, 1.06vw, 21px);
+  gap: 6px;
+}
+.copyAddress {
+  position: relative;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  margin-right: -10px;
+}
+.copyAddress span:not(:empty) {
+  position: absolute;
+  bottom: 110%;
+  right: 0;
+  font-size: 14px;
+  white-space: nowrap;
+  background: var(--paper);
+  color: var(--ink);
+  padding: 6px 10px;
+  border-radius: 6px;
+}
+@media (max-width: 1120px) {
+  .correspondence {
+    width: 46vw;
+  }
+  .contact::before {
+    background: linear-gradient(
+      90deg,
+      var(--sky),
+      color-mix(in srgb, var(--sky) 90%, transparent) 43%,
+      transparent 69%
+    );
+  }
+}
+@media (max-width: 900px), (max-aspect-ratio: 11/10) {
+  .cover.contact {
+    align-items: flex-start;
+    padding-top: clamp(105px, 11svh, 145px);
+    padding-bottom: clamp(345px, 55vw, 640px);
+  }
+  .contact::before {
+    background: linear-gradient(
+      var(--sky) 0%,
+      var(--sky) 60%,
+      transparent 100%
+    );
+    height: calc(100% - clamp(260px, 43vw, 510px));
+    mask-image: none;
+  }
+  .correspondence {
+    width: min(100%, 680px);
+  }
+  .contact .land {
+    width: 150vw;
+    left: -40vw;
+    aspect-ratio: 1942/809;
+    height: auto;
+    transform: none;
+  }
+  .correspondence .hand {
+    font-size: clamp(25px, 4vw, 36px);
+  }
+}
+@media (max-width: 700px) {
+  .cover.contact {
+    padding-top: 94px;
+    padding-bottom: clamp(300px, 76vw, 455px);
+  }
+  .contact .land {
+    width: 204vw;
+    left: -101vw;
+    height: auto;
+    max-height: none;
+  }
+  .contact::before {
+    height: calc(100% - 64vw);
+  }
+  .correspondence h1 {
+    font-size: clamp(60px, 15vw, 88px);
+    margin-block: 0.12em 0.26em;
+  }
+  .letterForm {
+    row-gap: 20px;
+    column-gap: 18px;
+  }
+  .directLine {
+    font-size: clamp(12px, 3.2vw, 15px);
+  }
+  .directLine .copyAddress {
+    margin-right: -12px;
+    width: 32px;
+  }
+  .directLine {
+    gap: 0;
+  }
+  .contact .socials {
+    gap: 13px;
+  }
+  .contact .socials a[aria-label="Email"] {
+    display: none;
+  }
+}
+@media (max-width: 520px) {
+  .letterForm {
+    grid-template-columns: 1fr;
+    row-gap: 16px;
+  }
+  .letterForm :is(input, textarea) {
+    padding: 0.34em 0 0.48em;
+  }
+  .letterActions {
+    gap: 16px;
+  }
+  .letterActions .btn {
+    padding: 13px 15px;
+    gap: 0.64em;
+  }
+  .copyMessage {
+    font-size: 14px;
+  }
+}
+@media (max-width: 370px) {
+  .letterActions {
+    gap: 10px;
+  }
+  .letterActions .btn {
+    padding-inline: 10px;
+  }
+  .copyMessage {
+    font-size: 13px;
+  }
+  .contact .socials {
+    gap: 8px;
+  }
+}

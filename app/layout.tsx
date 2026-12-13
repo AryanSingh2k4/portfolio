@@ -12,7 +12,7 @@ export const metadata = {
     template: "%s · Aryan Singh",
   },
   description:
-    "Mumbai-based full-stack developer building AI applications, cybersecurity tools and web platforms.",
+    "Aryan Singh builds AI applications, cybersecurity tools, and web platforms.",
 };
 export default function Root({ children }: { children: React.ReactNode }) {
   return (

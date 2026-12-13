@@ -14,7 +14,8 @@ import {
   Minus,
   X,
 } from "lucide-react";
-import { commands, notes, response } from "./commands";
+import { commands, response } from "./commands";
+import { notes } from "./notes";
 import { changeTheme } from "./shell";
 import { themeOptions } from "./themes";
 import { Check, CornerDownLeft } from "lucide-react";
@@ -92,7 +93,7 @@ function Fetch() {
     /_/  |_/____/
 `}</pre>
       <div>
-        <b>aryan</b>@<b>mumbai</b>
+        <b>aryan</b>@<b>studio</b>
         <br />
         ────────────
         <br />
@@ -102,7 +103,7 @@ function Fetch() {
         <br />
         <b>Focus</b> AI / Cybersecurity / Web
         <br />
-        <b>Location</b> Mumbai, IN
+        <b>Shell</b> zsh
         <div className="swatches" aria-hidden>
           {[
             "#534f50",
@@ -124,7 +125,7 @@ function Fetch() {
 function Prompt({ cwd }: { cwd: string }) {
   return (
     <span className="shellPrompt">
-      <b>aryan@mumbai</b>:<em>{display(cwd)}</em> ${" "}
+      <b>aryan@studio</b>:<em>{display(cwd)}</em> ${" "}
     </span>
   );
 }

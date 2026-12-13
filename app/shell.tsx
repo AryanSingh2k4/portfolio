@@ -127,19 +127,21 @@ export function CopyEmail() {
   const [state, set] = useState("Copy email");
   return (
     <button
-      className="btn ghost"
+      className="copyAddress"
+      aria-label={state}
+      title={state}
       onClick={async () => {
         try {
           await navigator.clipboard.writeText(mail);
           set("Copied");
         } catch {
-          set("Select address above");
+          set("Select the address to copy it");
         }
         setTimeout(() => set("Copy email"), 2400);
       }}
     >
-      {state === "Copied" ? <Check size={18} /> : <Copy size={18} />}
-      {state}
+      {state === "Copied" ? <Check size={17} /> : <Copy size={17} />}
+      <span role="status">{state === "Copy email" ? "" : state}</span>
     </button>
   );
 }
