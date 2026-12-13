@@ -5,6 +5,7 @@ import { Socials } from "./social";
 import Title from "./title";
 import Scene from "./scene";
 import { Stories } from "./stories";
+import Terminal from "./terminal";
 export default function Home() {
   return (
     <>
@@ -37,12 +38,13 @@ export default function Home() {
         </div>
         <div className="strip">
           <Socials />
-          <a className="scroll" href="#selected">
+          <a className="scroll" href="#terminal">
             <ArrowDown size={17} /> Scroll to explore
           </a>
           <Location />
         </div>
       </section>
+      <Terminal />
       <section id="selected" className="inner">
         <div className="heading">
           <h2>

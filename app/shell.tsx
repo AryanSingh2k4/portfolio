@@ -17,25 +17,25 @@ import {
 import Sound from "./sound";
 import { Socials, mail } from "./social";
 const pages = ["Home", "Projects", "Experience", "Skills", "About"];
+export function changeTheme() {
+  const root = document.documentElement;
+  function flip() {
+    root.dataset.sky = root.dataset.sky === "night" ? "day" : "night";
+    try {
+      localStorage.sky = root.dataset.sky;
+    } catch {}
+  }
+  if (
+    document.startViewTransition &&
+    !matchMedia("(prefers-reduced-motion:reduce)").matches
+  )
+    document.startViewTransition(flip);
+  else flip();
+}
 export function Navigation() {
   const path = usePathname(),
     [open, set] = useState(false);
   useEffect(() => set(false), [path]);
-  function change() {
-    const root = document.documentElement;
-    function flip() {
-      root.dataset.sky = root.dataset.sky === "night" ? "day" : "night";
-      try {
-        localStorage.sky = root.dataset.sky;
-      } catch {}
-    }
-    if (
-      document.startViewTransition &&
-      !matchMedia("(prefers-reduced-motion:reduce)").matches
-    )
-      document.startViewTransition(flip);
-    else flip();
-  }
   return (
     <header
       className={path === "/" || path === "/contact" ? "floating" : ""}
@@ -71,7 +71,7 @@ export function Navigation() {
         <Sound />
         <button
           className="switch"
-          onClick={change}
+          onClick={changeTheme}
           aria-label="Switch day and night"
         >
           <Moon />
