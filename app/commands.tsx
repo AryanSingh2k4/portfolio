@@ -28,6 +28,9 @@ export const commands = [
   "clear",
 ];
 const featured = ["careflow", "sentinel", "AICTE-Scrutiny-Dashboard"];
+export const projectFilters = Array.from(
+  new Set(Object.values(info).map(([, category]) => category.toLowerCase())),
+);
 
 export function response(command: string) {
   switch (command) {
@@ -38,7 +41,7 @@ export function response(command: string) {
           <br />
           Try cd projects, ls, cat careflow.md or projects ai.
           <br />
-          Type theme to see the scenes, or enter a name like ronin. Use day or
+          Type theme to see the scenes, or enter a name like temple. Use day or
           night to change the light.
           <br />
           Use ↑ and ↓ for history and Tab to complete a command.
@@ -111,9 +114,7 @@ export function response(command: string) {
   }
   if (command === "projects" || command.startsWith("projects ")) {
     const q = command.slice(8).trim().replace("cybersecurity", "security");
-    const category = Object.values(info).some(
-      ([, type]) => type.toLowerCase() === q,
-    );
+    const category = projectFilters.includes(q);
     const results = q
       ? Object.keys(info).filter((k) =>
           category
@@ -133,7 +134,19 @@ export function response(command: string) {
                 · {info[k][3] || info[k][1]}
               </div>
             ))}
-        <Link href="/projects">Explore all projects ↗</Link>
+        <Link
+          href={
+            q && results.length
+              ? "/projects?" +
+                new URLSearchParams(category ? { type: q } : { q })
+              : "/projects"
+          }
+        >
+          {q && results.length
+            ? "View matching projects"
+            : "Explore all projects"}{" "}
+          ↗
+        </Link>
       </>
     );
   }

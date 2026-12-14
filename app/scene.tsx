@@ -144,6 +144,168 @@ function alchemy(
   }
   ctx.restore();
 }
+function birds(
+  ctx: CanvasRenderingContext2D,
+  w: number,
+  h: number,
+  s: number,
+  night: boolean,
+) {
+  // Each pair of wings banks independently.
+  for (let i = 0; i < 6; i++) {
+    const u = (s * 0.043 + i * 0.022) % 1;
+    const x = w * (0.4 + 0.54 * u),
+      y = h * (0.36 - 0.26 * u + 0.037 * Math.sin(i * 7.6 + u * 9));
+    ctx.save();
+    ctx.translate(x, y);
+    ctx.scale(w / 1800, w / 1800);
+    ctx.globalAlpha = Math.min(1, u * 7, (1 - u) * 5) * 0.8;
+    ctx.fillStyle = night ? "#ffcc83" : "#231b17";
+    const flap = 5 * Math.sin(s * 5 + i) + 2;
+    ctx.beginPath();
+    ctx.moveTo(0, 2);
+    ctx.quadraticCurveTo(-4, -flap, -12, -flap - 1);
+    ctx.quadraticCurveTo(-4, -flap - 2, 0, 0);
+    ctx.quadraticCurveTo(4, -flap - 3, 10, -flap - 3);
+    ctx.quadraticCurveTo(5, -flap, 0, 2);
+    ctx.fill();
+    ctx.restore();
+  }
+}
+
+// All coordinates in these three drawings use the same 1374 × 570 paper.
+function waterfall(
+  ctx: CanvasRenderingContext2D,
+  seeds: number[][],
+  t: number,
+) {
+  ctx.save();
+  ctx.strokeStyle = "#fff9e5";
+  ctx.lineCap = "round";
+  for (const [a, b, z] of seeds) {
+    const f = (a + t * (0.8 + 0.5 * z)) % 1;
+    const y = f * f;
+    const x = 1165 + b * 44 - (29 + b * 5) * Math.sqrt(f);
+    ctx.globalAlpha = Math.sin(f * Math.PI) * 0.55;
+    ctx.lineWidth = 0.6 + z;
+    ctx.beginPath();
+    ctx.moveTo(x, 378 + y * 126);
+    ctx.lineTo(x - 1.4, 381 + y * 126 + 11 * f);
+    ctx.stroke();
+    ctx.globalAlpha = 0.44 * Math.sin(f * Math.PI);
+    ctx.fillStyle = "#fff8ee";
+    ctx.beginPath();
+    ctx.arc(
+      1154 + (b - 0.5) * (45 + 45 * f),
+      507 - Math.sin(f * Math.PI) * z * 18,
+      1.6 * z,
+      0,
+      Math.PI * 2,
+    );
+    ctx.fill();
+  }
+  ctx.restore();
+}
+function maples(
+  ctx: CanvasRenderingContext2D,
+  seeds: number[][],
+  leaf: Path2D,
+  t: number,
+  mx: number,
+  my: number,
+) {
+  for (let i = 0; i < 33; i++) {
+    const [a, b, z, tilt] = seeds[i];
+    const f = (a + t * (0.056 + 0.062 * z)) % 1;
+    const x = 975 + 490 * b - 290 * f + 63 * Math.sin(11 * f + tilt * 17);
+    const y = 14 + 540 * f + 17 * Math.sin(12 * f + tilt * 24);
+    const dx = x - 1374 * mx,
+      dy = y - 570 * my;
+    const gust = Math.exp(-(dx * dx + dy * dy) / 13500);
+    ctx.save();
+    ctx.translate(x + dx * gust, y + dy * gust);
+    ctx.rotate(tilt * 7 + f * (6 + 9 * z));
+    const size = 0.3 + z * z * 0.77;
+    ctx.scale(
+      size,
+      size * (0.18 + 0.82 * Math.abs(Math.sin(t * 1.4 + 11 * b))),
+    );
+    ctx.globalAlpha = Math.min(1, f * 9, (1 - f) * 8) * (0.55 + 0.45 * z);
+    ctx.fillStyle = tilt > 0.5 ? "#e91020" : "#a10020";
+    ctx.fill(leaf);
+    ctx.restore();
+  }
+}
+function lighthouse(ctx: CanvasRenderingContext2D, t: number, night: boolean) {
+  ctx.save();
+  ctx.translate(1060, 154);
+  const sweep = Math.sin(t * 0.9);
+  ctx.rotate(-0.045 + 0.08 * Math.cos(t * 0.9));
+  if (night) {
+    const length = 530 * sweep;
+    if (Math.abs(length) > 1) {
+      const beam = ctx.createLinearGradient(0, 0, length, 0);
+      beam.addColorStop(0, "#ffda8c85");
+      beam.addColorStop(1, "#ffdd9200");
+      ctx.fillStyle = beam;
+      ctx.beginPath();
+      ctx.moveTo(0, -5);
+      ctx.lineTo(length, -57);
+      ctx.lineTo(length, 57);
+      ctx.lineTo(0, 5);
+      ctx.fill();
+    }
+  }
+  const glow = ctx.createRadialGradient(0, 0, 1, 0, 0, night ? 65 : 36);
+  glow.addColorStop(0, "#ffffe9");
+  glow.addColorStop(0.18, "#ffda7cbd");
+  glow.addColorStop(1, "#ffae3700");
+  ctx.globalAlpha = 0.24 + 0.76 * Math.pow(Math.max(0, Math.cos(t * 0.9)), 12);
+  ctx.fillStyle = glow;
+  ctx.fillRect(-66, -66, 132, 132);
+  ctx.restore();
+}
+function starlight(
+  ctx: CanvasRenderingContext2D,
+  seeds: number[][],
+  t: number,
+  night: boolean,
+) {
+  ctx.save();
+  ctx.fillStyle = "#fff8dc";
+  for (const [a, b, z] of seeds) {
+    const x = 470 + 650 * a,
+      y = 10 + b * (265 - 182 * a);
+    const twinkle = Math.max(0, Math.sin(t * (1 + z) + a * 75)) ** 6;
+    const r = 1 + z * 5 * twinkle;
+    ctx.globalAlpha = (night ? 1 : 0.67) * twinkle;
+    ctx.beginPath();
+    ctx.moveTo(x - r, y);
+    ctx.lineTo(x - 1, y - 1);
+    ctx.lineTo(x, y - r * 1.4);
+    ctx.lineTo(x + 1, y - 1);
+    ctx.lineTo(x + r, y);
+    ctx.lineTo(x + 1, y + 1);
+    ctx.lineTo(x, y + r * 1.4);
+    ctx.lineTo(x - 1, y + 1);
+    ctx.fill();
+  }
+  const u = (t % 9) / 1.5;
+  if (u < 1) {
+    ctx.globalAlpha = Math.sin(u * Math.PI);
+    ctx.translate(914 - u * 332, 17 + 172 * u);
+    const trail = ctx.createLinearGradient(0, 0, 120, -62);
+    trail.addColorStop(0, "#fff8d8");
+    trail.addColorStop(1, "#ffd9e800");
+    ctx.fillStyle = trail;
+    ctx.beginPath();
+    ctx.moveTo(0, -1.8);
+    ctx.lineTo(120, -62);
+    ctx.lineTo(0, 1.8);
+    ctx.fill();
+  }
+  ctx.restore();
+}
 export default function Scene() {
   const ref = useRef<HTMLCanvasElement>(null);
   useEffect(() => {
@@ -152,21 +314,35 @@ export default function Scene() {
       reduce = matchMedia("(prefers-reduced-motion:reduce)");
     let frame = 0,
       last = 0,
-      visible = true,
+      visible = false,
       mx = 0.7,
       my = 0.5,
       vx = 0,
       vy = 0;
-    const observer = new IntersectionObserver(
-      ([e]) => (visible = e.isIntersecting),
+    if (!ctx) return;
+    const leaf = new Path2D(
+      "M0 7L-1 2L-6 3L-5 1L-10 -2L-5 -3L-7 -8L-2 -5L0 -12L2 -5L7 -8L5 -3L10 -2L5 1L6 3L0 2L1 7Z",
     );
+    const observer = new IntersectionObserver(([e]) => {
+      visible = e.isIntersecting;
+      sync();
+    });
     observer.observe(c);
     function point(e: PointerEvent) {
       const box = c.getBoundingClientRect();
       mx = (e.clientX - box.left) / box.width;
       my = (e.clientY - box.top) / box.height;
     }
-    window.addEventListener("pointermove", point);
+    function sync() {
+      cancelAnimationFrame(frame);
+      window.removeEventListener("pointermove", point);
+      if (visible && !document.hidden && !reduce.matches) {
+        window.addEventListener("pointermove", point);
+        frame = requestAnimationFrame(paint);
+      } else if (reduce.matches) ctx.clearRect(0, 0, c.width, c.height);
+    }
+    document.addEventListener("visibilitychange", sync);
+    reduce.addEventListener("change", sync);
     const sparks = Array.from({ length: 94 }, () => [
       Math.random(),
       Math.random(),
@@ -175,12 +351,9 @@ export default function Scene() {
     ]);
     function paint(t: number) {
       frame = requestAnimationFrame(paint);
-      if (!visible || t - last < 32) return;
+      if (t - last < 32) return;
       last = t;
-      if (reduce.matches) {
-        ctx.clearRect(0, 0, c.width, c.height);
-        return;
-      }
+
       const w = c.clientWidth,
         h = c.clientHeight,
         d = Math.min(devicePixelRatio, 2);
@@ -199,6 +372,25 @@ export default function Scene() {
         return alchemy(ctx, sparks, w, h, s, night, vx, vy);
       if (scene === "knight" || scene === "ronin") {
         blossoms(ctx, sparks, w, h, s, night, vx, vy, scene === "ronin");
+        return;
+      }
+      if (scene === "temple" || scene === "beacon" || scene === "orbit") {
+        ctx.save();
+        ctx.scale(w / 1374, h / 570);
+        if (scene === "temple") {
+          waterfall(ctx, sparks, s);
+          maples(ctx, sparks, leaf, s, vx, vy);
+        } else if (scene === "beacon") {
+          lighthouse(ctx, s, night);
+          birds(ctx, 1374, 570, s * 0.7, night);
+        } else {
+          // The stream runs a little further left beneath the observatory.
+          ctx.translate(-28, 0);
+          waterfall(ctx, sparks, s);
+          ctx.translate(28, 0);
+          starlight(ctx, sparks, s, night);
+        }
+        ctx.restore();
         return;
       }
       // Motes bend around the pointer, with nearer flecks moving faster.
@@ -238,30 +430,12 @@ export default function Scene() {
         ctx.globalAlpha = 0.45 * Math.sin(phase * Math.PI);
         ctx.stroke();
       }
-      // Each pair of wings banks independently.
-      for (let i = 0; i < 6; i++) {
-        const u = (s * 0.043 + i * 0.022) % 1;
-        const x = w * (0.4 + 0.54 * u),
-          y = h * (0.36 - 0.26 * u + 0.037 * Math.sin(i * 7.6 + u * 9));
-        ctx.save();
-        ctx.translate(x, y);
-        ctx.scale(w / 1800, w / 1800);
-        ctx.globalAlpha = Math.min(1, u * 7, (1 - u) * 5) * 0.8;
-        ctx.fillStyle = night ? "#ffcc83" : "#231b17";
-        const flap = 5 * Math.sin(s * 5 + i) + 2;
-        ctx.beginPath();
-        ctx.moveTo(0, 2);
-        ctx.quadraticCurveTo(-4, -flap, -12, -flap - 1);
-        ctx.quadraticCurveTo(-4, -flap - 2, 0, 0);
-        ctx.quadraticCurveTo(4, -flap - 3, 10, -flap - 3);
-        ctx.quadraticCurveTo(5, -flap, 0, 2);
-        ctx.fill();
-        ctx.restore();
-      }
+      birds(ctx, w, h, s, night);
       ctx.globalAlpha = 1;
     }
-    frame = requestAnimationFrame(paint);
     return () => {
+      document.removeEventListener("visibilitychange", sync);
+      reduce.removeEventListener("change", sync);
       observer.disconnect();
       cancelAnimationFrame(frame);
       window.removeEventListener("pointermove", point);

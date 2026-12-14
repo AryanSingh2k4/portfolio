@@ -161,21 +161,36 @@ export const skills = [
   [
     "AI & retrieval",
     "Gemini API,OpenAI SDK,Groq API,RAG,Embeddings,pgvector,HNSW,Tool calling,Structured outputs,Retrieval evaluation",
+    "CareFlow",
+    "Testing how well the clinic assistant finds answers",
+    "/projects?q=CareFlow",
   ],
   [
     "Cybersecurity",
     "Document verification,Code remediation,Container hardening,Security testing",
+    "Sentinel",
+    "Turning security findings into pull requests",
+    "/projects?q=Sentinel",
   ],
   [
     "Web development",
     "TypeScript,JavaScript,Next.js,React,Solid.js,Tailwind CSS,HTML,CSS,WebRTC,Vite,SEO",
+    "Drop Line",
+    "Sending files between devices with WebRTC",
+    "/projects?q=Drop+Line",
   ],
   [
     "Backend & infrastructure",
     "Python,SQL,FastAPI,Node.js,PostgreSQL,Supabase,Redis,BullMQ,Docker,Linux,Git,GitHub Actions",
+    "ScrutiniX",
+    "Keeping document checks running when the model times out",
+    "/projects?q=ScrutiniX",
   ],
   [
     "Design & operations",
     "Brand identity,Visual design,Canva,Workflow automation,Project coordination,Process documentation",
+    "Model Business Summit & Zephyr",
+    "Leading a team of eight designers",
+    "/experience#design",
   ],
 ];

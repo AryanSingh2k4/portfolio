@@ -1,6 +1,8 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
 import {
+  ArrowLeft,
+  ArrowRight,
   ArrowUpRight,
   CodeXml,
   Expand,
@@ -19,14 +21,23 @@ const featured = ["careflow", "sentinel", "AICTE-Scrutiny-Dashboard"].map(
 );
 type Project = (typeof repos)[number];
 function Links({ project }: { project: Project }) {
+  const [name] = info[project.name];
   return (
     <div className="out">
-      <a href={github + "/" + project.name} target="_blank">
+      <a
+        href={github + "/" + project.name}
+        target="_blank"
+        aria-label={"Source for " + name}
+      >
         <CodeXml />
         Source
       </a>
       {project.homepage && (
-        <a href={project.homepage} target="_blank">
+        <a
+          href={project.homepage}
+          target="_blank"
+          aria-label={"Website for " + name}
+        >
           Website <ArrowUpRight />
         </a>
       )}
@@ -35,18 +46,27 @@ function Links({ project }: { project: Project }) {
 }
 
 function Preview({
-  project,
+  items,
+  initialIndex,
   onClose,
   startPaused,
 }: {
-  project: Project;
+  items: Project[];
+  initialIndex: number;
   onClose: () => void;
   startPaused: boolean;
 }) {
   const ref = useRef<HTMLDialogElement>(null);
+  const touch = useRef<React.Touch | null>(null);
+  const [index, setIndex] = useState(initialIndex);
   const [paused, pause] = useState(startPaused),
     [run, replay] = useState(0);
+  const project = items[index];
   const [name, , description] = info[project.name];
+  const total = items.length;
+  function step(delta: number) {
+    setIndex((i) => (i + delta + total) % total);
+  }
   useEffect(() => {
     ref.current?.showModal();
   }, []);
@@ -57,22 +77,78 @@ function Preview({
       onClose={onClose}
       aria-labelledby="previewName"
       aria-describedby="previewDescription"
+      onKeyDown={(e) => {
+        if (total < 2 || e.altKey || e.ctrlKey || e.metaKey || e.shiftKey)
+          return;
+        if (e.key === "ArrowLeft" || e.key === "ArrowRight") {
+          e.preventDefault();
+          step(e.key === "ArrowLeft" ? -1 : 1);
+        }
+      }}
       onClick={(e) => {
         if (e.target === e.currentTarget) ref.current?.close();
       }}
     >
       <div>
         <div className="previewTitle">
-          <h3 id="previewName">{name}</h3>
+          <h3 id="previewName" aria-live="polite" aria-atomic="true">
+            {name}
+          </h3>
+          {total > 1 && (
+            <div
+              className="previewSteps"
+              role="group"
+              aria-label="Browse projects"
+            >
+              <button
+                type="button"
+                aria-label="Previous project"
+                aria-keyshortcuts="ArrowLeft"
+                title="Previous project (←)"
+                onClick={() => step(-1)}
+              >
+                <ArrowLeft size={18} />
+              </button>
+              <span>
+                {index + 1} / {total}
+              </span>
+              <button
+                type="button"
+                aria-label="Next project"
+                aria-keyshortcuts="ArrowRight"
+                title="Next project (→)"
+                onClick={() => step(1)}
+              >
+                <ArrowRight size={18} />
+              </button>
+            </div>
+          )}
           <button
             type="button"
+            autoFocus
             aria-label="Close preview"
             onClick={() => ref.current?.close()}
           >
             <X size={21} />
           </button>
         </div>
-        <div className={paused ? "previewFrame paused" : "previewFrame"}>
+        <div
+          key={project.name}
+          className={paused ? "previewFrame paused" : "previewFrame"}
+          onTouchStart={(e) => {
+            touch.current = e.touches.length === 1 ? e.touches[0] : null;
+          }}
+          onTouchEnd={(e) => {
+            const start = touch.current;
+            touch.current = null;
+            if (!start || total < 2) return;
+            const end = e.changedTouches[0];
+            const dx = end.clientX - start.clientX;
+            const dy = end.clientY - start.clientY;
+            if (Math.abs(dx) > Math.max(50, 2 * Math.abs(dy)))
+              step(dx < 0 ? 1 : -1);
+          }}
+        >
           <ProjectArt id={project.name} key={run} />
         </div>
         <p id="previewDescription">{description}</p>
@@ -112,7 +188,7 @@ export function Stories({
   items?: typeof repos;
   paused?: boolean;
 }) {
-  const [preview, setPreview] = useState<Project | null>(null);
+  const [preview, setPreview] = useState<number | null>(null);
   const ref = useRef<HTMLDivElement>(null);
   useEffect(() => {
     const observer = new IntersectionObserver((entries) =>
@@ -127,7 +203,7 @@ export function Stories({
   }, [items]);
   return (
     <div className="stories" ref={ref}>
-      {items.map((r) => {
+      {items.map((r, index) => {
         const [name, type, body, stack] = info[r.name];
         return (
           <article key={r.name}>
@@ -146,7 +222,7 @@ export function Stories({
                 aria-label={"Enlarge " + name + " illustration"}
                 aria-haspopup="dialog"
                 title="Enlarge illustration"
-                onClick={() => setPreview(r)}
+                onClick={() => setPreview(index)}
               >
                 <Expand size={16} />
               </button>
@@ -161,9 +237,10 @@ export function Stories({
           </article>
         );
       })}
-      {preview && (
+      {preview !== null && (
         <Preview
-          project={preview}
+          items={items}
+          initialIndex={preview}
           startPaused={paused}
           onClose={() => setPreview(null)}
         />

@@ -92,6 +92,18 @@
 .filters button[aria-pressed="true"]:hover {
   color: var(--paper);
 }
+.filterSummary {
+  display: flex;
+  align-items: center;
+  gap: 1.25em;
+  margin-bottom: 24px;
+  color: var(--muted);
+}
+.filterSummary button {
+  color: var(--lit);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
 .projectStatus {
   position: absolute;
   width: 1px;
@@ -215,8 +227,31 @@ html:has(.projectPreview[open]) {
   padding: 14px 0;
 }
 .previewTitle h3 {
+  flex: 1;
   font-size: clamp(25px, 2.5vw, 36px);
   margin: 0;
+}
+.previewSteps {
+  display: flex;
+  gap: 9px;
+  align-items: center;
+}
+.previewSteps span {
+  font: 500 13px var(--type);
+  white-space: nowrap;
+}
+.previewFrame {
+  touch-action: pan-y pinch-zoom;
+}
+@media (max-width: 540px) {
+  .previewTitle {
+    flex-wrap: wrap;
+  }
+  .previewSteps {
+    order: 3;
+    width: 100%;
+    justify-content: space-between;
+  }
 }
 .previewTitle button,
 .playback button {

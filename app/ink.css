@@ -274,11 +274,11 @@ nav a:hover {
 }
 .sunset {
   background-image:
-    linear-gradient(to right, #fff0d5bf, transparent 66%), url("/dusk.png");
+    linear-gradient(to right, #fff0d5bf, transparent 66%), url("/coder.webp");
   mask-image: linear-gradient(transparent, #000 21%);
 }
 .midnight {
-  background-image: url("/night.png");
+  background-image: url("/coder-night.webp");
   mask-image: linear-gradient(transparent, #000 16%);
   display: none;
 }
@@ -727,6 +727,25 @@ details > div {
     transform: translateY(-12px);
   }
 }
+.skillExample {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  width: fit-content;
+  color: var(--muted);
+  padding-bottom: 32px;
+}
+.skillExample strong {
+  color: var(--lit);
+}
+.skillExample svg {
+  vertical-align: middle;
+}
+.skillExample:hover strong {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
 .toolkit summary {
   font-size: clamp(28px, 3.5vw, 76px);
   padding: 3vw 0;
@@ -764,11 +783,11 @@ figure {
   rotate: -3deg;
 }
 figure div {
-  background: url("/dusk.png") 95% 50% / cover;
+  background: url("/coder.webp") 95% 50% / cover;
   aspect-ratio: 1;
 }
 [data-sky="night"] figure div {
-  background-image: url("/night.png");
+  background-image: url("/coder-night.webp");
 }
 figcaption.hand {
   color: #241c18;
@@ -1205,52 +1224,51 @@ main > .collection {
   --ink: #fff2d8;
   --painting: url(/alchemist-night.webp);
 }
-:is([data-scene="alchemist"], [data-scene="ronin"])
+[data-scene]:not(:where([data-scene="coder"], [data-scene="knight"])) {
   :is(.sunset, .midnight, figure div) {
-  background-image: var(--painting);
-}
-:is([data-scene="alchemist"], [data-scene="ronin"]) .scroll svg {
-  color: var(--glow);
-}
-:is([data-scene="alchemist"], [data-scene="ronin"]) .btn:not(.ghost) svg {
-  color: var(--glow);
-}
-:is([data-scene="alchemist"], [data-scene="ronin"])[data-sky="night"]
-  .btn:not(.ghost)
-  svg {
-  color: var(--paper);
-}
-:is([data-scene="alchemist"], [data-scene="ronin"]) .btn:not(.ghost):hover svg {
-  color: inherit;
-}
-:is([data-scene="alchemist"], [data-scene="ronin"]) .shellWindow {
-  --accent: var(--glow);
-}
-:is([data-scene="alchemist"], [data-scene="ronin"])
-  :is(.btn:not(.ghost), .talk):hover {
-  background: var(--lit);
-  color: var(--paper);
-}
-/* The sketched scenes share a circular backdrop. Preserve its aspect ratio. */
-:is([data-scene="alchemist"], [data-scene="ronin"]) .land {
-  aspect-ratio: 1944/809;
-  height: auto;
-}
-:is([data-scene="alchemist"], [data-scene="ronin"]) :is(.sunset, .midnight) {
-  mask-image: linear-gradient(transparent, #000 17%);
-}
-@media (min-width: 701px) and (min-aspect-ratio: 11/10) {
-  :is([data-scene="alchemist"], [data-scene="ronin"]) .land {
-    width: clamp(100%, 216svh, 124%);
-    left: 80%;
-    transform: translateX(-80%);
+    background-image: var(--painting);
   }
-}
-@media (max-width: 450px) {
-  :is([data-scene="alchemist"], [data-scene="ronin"]) .land {
-    width: clamp(220vw, 146svh, 274vw);
-    left: 64%;
-    transform: translateX(-79%);
-    max-height: none;
+  .scroll svg {
+    color: var(--glow);
+  }
+  .btn:not(.ghost) svg {
+    color: var(--glow);
+  }
+  &[data-sky="night"] .btn:not(.ghost) svg {
+    color: var(--paper);
+  }
+  .btn:not(.ghost):hover svg {
+    color: inherit;
+  }
+  .shellWindow {
+    --accent: var(--glow);
+  }
+
+  :is(.btn:not(.ghost), .talk):hover {
+    background: var(--lit);
+    color: var(--paper);
+  }
+  /* The sketched scenes share a circular backdrop. Preserve its aspect ratio. */
+  .land {
+    aspect-ratio: 1944/809;
+    height: auto;
+  }
+  :is(.sunset, .midnight) {
+    mask-image: linear-gradient(transparent, #000 17%);
+  }
+  @media (min-width: 701px) and (min-aspect-ratio: 11/10) {
+    .land {
+      width: clamp(100%, 216svh, 124%);
+      left: 80%;
+      transform: translateX(-80%);
+    }
+  }
+  @media (max-width: 450px) {
+    .land {
+      width: clamp(220vw, 146svh, 274vw);
+      left: 64%;
+      transform: translateX(-79%);
+      max-height: none;
+    }
   }
 }

@@ -238,7 +238,7 @@ export function Portfolio() {
         />
         <g className="fxChange">
           <image
-            href="/ronin-thumb.webp"
+            href="/temple-thumb.webp"
             width="320"
             height="134"
             preserveAspectRatio="xMidYMid slice"
@@ -255,7 +255,7 @@ export function Portfolio() {
       </T>
       <g className="fxCommand">
         <T x={198} y={203} size={18} mono c={white}>
-          ronin
+          temple
         </T>
       </g>
       <Reveal late>

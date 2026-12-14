@@ -14,12 +14,56 @@ function createTrack() {
   echo.connect(wet);
   wet.connect(out);
   wet.connect(echo);
-  const chords = [
-    [41, 57, 60, 64, 67],
-    [40, 55, 59, 62, 67],
-    [38, 53, 57, 60, 64],
-    [36, 52, 55, 59, 62],
-  ];
+  // Let any ringing notes decay naturally as a new scene takes over.
+  const arrangements: Record<
+    string,
+    { length: number; chords: number[][]; melody: number[]; echo: number }
+  > = {
+    temple: {
+      length: 4.2,
+      echo: 0.69,
+      chords: [
+        [38, 57, 62, 65, 69],
+        [34, 53, 60, 62, 65],
+        [36, 55, 60, 65, 67],
+        [33, 52, 57, 62, 64],
+      ],
+      melody: [3, 4, 2, 1],
+    },
+    beacon: {
+      length: 3.6,
+      echo: 0.6,
+      chords: [
+        [43, 50, 59, 62, 69],
+        [38, 57, 62, 66, 69],
+        [40, 55, 59, 62, 67],
+        [36, 55, 60, 64, 67],
+      ],
+      melody: [1, 3, 4, 3],
+    },
+    orbit: {
+      length: 5,
+      echo: 0.83,
+      chords: [
+        [36, 55, 59, 64, 71],
+        [35, 54, 62, 66, 69],
+        [33, 52, 60, 64, 71],
+        [29, 48, 57, 64, 67],
+      ],
+      melody: [4, 1, 3, 2],
+    },
+  };
+  const original = {
+    length: 3.2,
+    echo: 0.57,
+    melody: [2, 4, 3],
+    chords: [
+      [41, 57, 60, 64, 67],
+      [40, 55, 59, 62, 67],
+      [38, 53, 57, 60, 64],
+      [36, 52, 55, 59, 62],
+    ],
+  };
   let t = audio.currentTime + 0.06,
     bar = 0;
   function note(midi: number, start: number, amp: number, length: number) {
@@ -37,12 +81,20 @@ function createTrack() {
   }
   function queue() {
     while (t < audio.currentTime + 1) {
-      const chord = chords[bar % 4];
+      const {
+        chords,
+        melody,
+        length,
+        echo: delay,
+      } = arrangements[document.documentElement.dataset.scene ?? ""] ??
+      original;
+      echo.delayTime.setTargetAtTime(delay, t, 0.18);
+      const chord = chords[bar % chords.length];
       chord.forEach((n, i) => note(n, t + i * 0.038, i ? 0.17 : 0.36, 4.4));
-      [2, 4, 3].forEach((i, j) =>
-        note(chord[i] + 12, t + [0.87, 1.64, 2.46][j], 0.085, 2.1),
+      melody.forEach((i, j) =>
+        note(chord[i] + 12, t + [0.87, 1.64, 2.46, 3.18][j], 0.085, 2.1),
       );
-      t += 3.2;
+      t += length;
       bar++;
     }
   }

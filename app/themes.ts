@@ -1,1 +1,9 @@
-export const themeOptions = ["coder", "knight", "ronin", "alchemist"];
+export const themeOptions = [
+  "coder",
+  "knight",
+  "ronin",
+  "alchemist",
+  "temple",
+  "beacon",
+  "orbit",
+];

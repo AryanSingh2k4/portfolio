@@ -56,5 +56,9 @@ export default function Template({ children }: { children: React.ReactNode }) {
     });
     return () => media.revert();
   }, []);
-  return <main ref={ref}>{children}</main>;
+  return (
+    <main ref={ref} id="main" tabIndex={-1}>
+      {children}
+    </main>
+  );
 }

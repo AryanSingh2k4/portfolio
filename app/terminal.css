@@ -215,6 +215,9 @@
   display: none;
 }
 .shellWindow.max {
+  padding: 0;
+  max-height: none;
+  height: 100dvh;
   position: fixed;
   inset: 0;
   z-index: 50;
@@ -226,8 +229,43 @@
 .shellWindow.max .shellScreen {
   height: calc(100dvh - 46px);
 }
-body:has(.shellWindow.max) main {
-  overflow: visible;
+html:has(.shellWindow.max[open]) {
+  overflow: hidden;
+}
+.shellKeys {
+  display: none;
+}
+@media (pointer: coarse), (max-width: 700px) {
+  .shellKeys {
+    display: flex;
+    color: var(--accent);
+    margin-left: auto;
+  }
+  .shellKeys button {
+    width: 34px;
+    height: 40px;
+    justify-content: center;
+  }
+  .shellKeys svg {
+    width: 17px;
+  }
+  .shellKeys button:disabled {
+    opacity: 0.32;
+    cursor: default;
+  }
+  .shellScreen form .shellPrompt {
+    flex-basis: 100%;
+  }
+  .lights svg {
+    opacity: 1;
+  }
+  .shellField input {
+    min-height: 40px;
+  }
+  .shellField i {
+    top: 50%;
+    translate: 0 -50%;
+  }
 }
 @media (max-width: 780px) {
   .terminalSection {
@@ -347,16 +385,25 @@ body:has(.shellWindow.max) main {
   gap: clamp(9px, 1vw, 28px);
 }
 .sceneChoices button {
+  min-width: 0;
   flex-direction: column;
   font: 500 clamp(12px, 0.91vw, 19px) var(--type);
   gap: 0.55em;
+}
+.sceneChoices .temple {
+  grid-column: span 2;
+}
+.sceneChoices .temple span {
+  aspect-ratio: auto;
+  flex: 1;
+  background-position: 80% center;
 }
 .sceneChoices span {
   display: flex;
   justify-content: flex-end;
   align-items: flex-end;
   width: 100%;
-  aspect-ratio: 1.42;
+  aspect-ratio: 1.66;
   border-radius: 7px;
   background: var(--rule) 95% 43% / cover;
   transition: transform 0.32s;

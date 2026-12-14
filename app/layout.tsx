@@ -6,6 +6,7 @@ import "@fontsource/ibm-plex-mono/latin-500.css";
 import { Navigation, End } from "./shell";
 import { themeOptions } from "./themes";
 import "./ink.css";
+import "./landscapes.css";
 export const metadata = {
   title: {
     default: "Aryan Singh | AI, Cybersecurity & Web Development",
@@ -23,6 +24,9 @@ export default function Root({ children }: { children: React.ReactNode }) {
             __html: `try{const theme=document.documentElement.dataset;theme.sky=localStorage.sky==='night'?'night':'day';theme.scene=${JSON.stringify(themeOptions)}.includes(localStorage.scene)?localStorage.scene:'coder'}catch{}`,
           }}
         />
+        <a className="skipLink" href="#main">
+          Skip to content
+        </a>
         <Navigation />
         {children}
         <End />

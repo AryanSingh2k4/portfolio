@@ -7,6 +7,10 @@ import {
   type KeyboardEvent,
 } from "react";
 import {
+  ArrowDown,
+  ArrowUp,
+  Check,
+  CornerDownLeft,
   Folder,
   Terminal as Icon,
   Maximize2,
@@ -14,16 +18,17 @@ import {
   Minus,
   X,
 } from "lucide-react";
-import { commands, response } from "./commands";
+import { commands, projectFilters, response } from "./commands";
 import { notes } from "./notes";
 import { changeTheme } from "./shell";
 import { themeOptions } from "./themes";
-import { Check, CornerDownLeft } from "lucide-react";
+import { useSceneChoice } from "./use-scene-choice";
 import { info } from "./data";
 import { github } from "./social";
 import "./terminal.css";
 
 const home = "/home/aryan/portfolio";
+const homeDepth = home.split("/").length - 1;
 const directory = home + "/projects";
 const paths = [
   "about.txt",
@@ -41,14 +46,42 @@ const contents = (cwd: string) =>
   cwd === home ? paths : files.map((f) => f.name);
 const display = (cwd: string) => cwd.replace("/home/aryan", "~");
 function resolve(cwd: string, arg: string) {
-  const absolute = arg.replace(/^~(?=\/|$)/, "/home/aryan");
+  // The portfolio is the root of this virtual file system. Accept both ~/
+  // and the full ~/portfolio/ path shown at the prompt.
+  const absolute = arg.replace(/^~(?:\/portfolio)?(?=\/|$)/, home);
   const parts = absolute.startsWith("/") ? [] : cwd.split("/").filter(Boolean);
   for (const part of absolute.split("/")) {
     if (part === "..") {
-      if (parts.length > 3) parts.pop();
+      if (parts.length > homeDepth) parts.pop();
     } else if (part && part !== ".") parts.push(part);
   }
   return "/" + parts.join("/");
+}
+const scenes = [...themeOptions, "day", "night"];
+
+function complete(input: string, cwd: string) {
+  const start = input.slice(0, input.lastIndexOf(" ") + 1);
+  const token = input.slice(start.length).toLowerCase();
+  const cmd = start.trim().toLowerCase().split(/\s+/)[0];
+  let options: string[];
+  if (!start) options = commands;
+  else if (cmd === "theme") options = scenes;
+  else if (cmd === "projects") options = projectFilters;
+  else if (["cd", "ls", "cat"].includes(cmd)) {
+    const prefix = token.slice(0, token.lastIndexOf("/") + 1);
+    const dir = resolve(cwd, prefix);
+    if (dir !== home && dir !== directory) return input;
+    const files =
+      cmd === "cd" || cmd === "ls"
+        ? dir === home
+          ? ["projects/"]
+          : ["../"]
+        : contents(dir);
+    options = files.map((name) => prefix + name);
+  } else return input;
+
+  const matches = options.filter((name) => name.startsWith(token));
+  return matches.length === 1 ? start + matches[0] : input;
 }
 function read(path: string) {
   if (path === home || path === directory)
@@ -107,9 +140,9 @@ function Fetch() {
         <div className="swatches" aria-hidden>
           {[
             "#534f50",
-            "#f27660",
+            "var(--glow,#f27660)",
             "#95c793",
-            "#efbd63",
+            "var(--dirTint,#efbd63)",
             "#88adce",
             "#be9dd6",
             "#78c6bd",
@@ -130,6 +163,30 @@ function Prompt({ cwd }: { cwd: string }) {
   );
 }
 type Entry = { id: number; cwd: string; command: string; output: ReactNode };
+function WindowFrame({
+  mode,
+  modal,
+  restore,
+  children,
+}: {
+  mode: string;
+  modal: React.RefObject<HTMLDialogElement | null>;
+  restore: () => void;
+  children: ReactNode;
+}) {
+  if (mode === "max")
+    return (
+      <dialog
+        ref={modal}
+        className="shellWindow max"
+        aria-label="Portfolio terminal"
+        onCancel={restore}
+      >
+        {children}
+      </dialog>
+    );
+  return <div className={"shellWindow " + mode}>{children}</div>;
+}
 export default function Terminal() {
   const [cwd, cd] = useState(home),
     [input, setInput] = useState(""),
@@ -142,29 +199,31 @@ export default function Terminal() {
     seq = useRef(0),
     noteIndex = useRef(0);
   const field = useRef<HTMLInputElement>(null),
+    reopen = useRef<HTMLButtonElement>(null),
+    resize = useRef<HTMLButtonElement>(null),
+    modal = useRef<HTMLDialogElement>(null),
     screen = useRef<HTMLDivElement>(null);
+  const [active, select] = useSceneChoice();
+  const expanded = mode === "max";
+  const previousMode = useRef(mode);
+  useLayoutEffect(() => {
+    const previous = previousMode.current;
+    previousMode.current = mode;
+    const dialog = modal.current;
+    if (dialog) {
+      dialog.showModal();
+      field.current?.focus();
+      return () => dialog.close();
+    }
+    if (mode === "closed") reopen.current?.focus();
+    else if (previous === "max") resize.current?.focus({ preventScroll: true });
+    else if (previous === "closed")
+      field.current?.focus({ preventScroll: true });
+  }, [mode]);
   useLayoutEffect(() => {
     const el = screen.current;
     if (el) el.scrollTop = el.scrollHeight;
-  }, [entries]);
-  const [active, select] = useState("");
-  useLayoutEffect(() => {
-    select(document.documentElement.dataset.scene || "coder");
-  }, []);
-  const expanded = mode === "max";
-  useLayoutEffect(() => {
-    if (!expanded) return;
-    const prev = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
-    const escape = (e: globalThis.KeyboardEvent) => {
-      if (e.key === "Escape") setMode("normal");
-    };
-    document.addEventListener("keydown", escape);
-    return () => {
-      document.body.style.overflow = prev;
-      document.removeEventListener("keydown", escape);
-    };
-  }, [expanded]);
+  }, [entries, mode]);
   function listing(path: string) {
     if (path !== home && path !== directory)
       return "ls: " + display(path) + ": No such directory";
@@ -174,13 +233,8 @@ export default function Terminal() {
           <button
             key={name}
             className={name.endsWith("/") ? "folder" : ""}
-            onClick={() =>
-              run(
-                (name.endsWith("/") ? "ls " : "cat ") +
-                  display(path) +
-                  "/" +
-                  name,
-              )
+            data-command={
+              (name.endsWith("/") ? "ls " : "cat ") + display(path) + "/" + name
             }
           >
             {name}
@@ -246,11 +300,7 @@ export default function Terminal() {
         break;
       case "theme": {
         if (themeOptions.includes(choice)) {
-          document.documentElement.dataset.scene = choice;
           select(choice);
-          try {
-            localStorage.scene = choice;
-          } catch {}
           output = (
             <>
               Scene changed to <b>{choice}</b>.
@@ -280,8 +330,8 @@ export default function Terminal() {
             <>
               {arg ? "Unknown scene. " : ""}Choose a scene or type its name.
               <div className="dirList sceneList">
-                {[...themeOptions, "day", "night"].map((name) => (
-                  <button key={name} onClick={() => run(name)}>
+                {scenes.map((name) => (
+                  <button key={name} data-command={name}>
                     {name}
                   </button>
                 ))}
@@ -299,6 +349,15 @@ export default function Terminal() {
     const next = { id: ++seq.current, cwd, command, output };
     update((lines) => [...lines.slice(-59), next]);
   }
+  function recall(direction: -1 | 1) {
+    if (index.current === history.current.length) draft.current = input;
+    index.current = Math.min(
+      history.current.length,
+      Math.max(0, index.current + direction),
+    );
+    setInput(history.current[index.current] ?? draft.current);
+    field.current?.focus({ preventScroll: true });
+  }
   function keydown(e: KeyboardEvent<HTMLInputElement>) {
     if (e.nativeEvent.isComposing) return;
     if (e.ctrlKey && e.key === "l") {
@@ -307,34 +366,21 @@ export default function Terminal() {
       welcome(false);
       return;
     }
-    if (e.key === "Tab" && input && !e.shiftKey) {
-      const split = input.lastIndexOf(" ") + 1,
-        token = input.slice(split).toLowerCase(),
-        start = input.slice(0, split);
-      const prefix = token.slice(0, token.lastIndexOf("/") + 1);
-      const dir = resolve(cwd, prefix);
-      const options =
-        start.toLowerCase() === "theme "
-          ? themeOptions
-          : split
-            ? [home, directory].includes(dir)
-              ? contents(dir).map((s) => prefix + s)
-              : []
-            : commands;
-      const matches = options.filter((s) => s.startsWith(token));
-      if (matches.length === 1 && token !== matches[0]) {
+    if (e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
+    if (
+      e.key === "Tab" &&
+      input &&
+      e.currentTarget.selectionStart === input.length
+    ) {
+      const completion = complete(input, cwd);
+      if (completion !== input) {
         e.preventDefault();
-        setInput(start + matches[0]);
+        setInput(completion);
       }
     }
     if (e.key === "ArrowUp" || e.key === "ArrowDown") {
       e.preventDefault();
-      if (index.current === history.current.length) draft.current = input;
-      index.current = Math.min(
-        history.current.length,
-        Math.max(0, index.current + (e.key === "ArrowUp" ? -1 : 1)),
-      );
-      setInput(history.current[index.current] ?? draft.current);
+      recall(e.key === "ArrowUp" ? -1 : 1);
     }
   }
   function shortcut(name: string) {
@@ -395,6 +441,7 @@ export default function Terminal() {
           {themeOptions.map((name) => (
             <button
               key={name}
+              className={name}
               aria-pressed={name === active}
               onClick={() => shortcut(name)}
             >
@@ -409,15 +456,26 @@ export default function Terminal() {
         </div>
       </div>
       {mode === "closed" ? (
-        <button className="reopen" onClick={() => setMode("normal")}>
+        <button
+          ref={reopen}
+          className="reopen"
+          onClick={() => setMode("normal")}
+        >
           <Icon />
           Open terminal
         </button>
       ) : (
-        <div className={"shellWindow " + mode}>
+        <WindowFrame
+          mode={mode}
+          modal={modal}
+          restore={() => setMode("normal")}
+        >
           <div
             className="shellBar"
-            onDoubleClick={() => setMode(expanded ? "normal" : "max")}
+            onDoubleClick={(event) => {
+              if (!(event.target as Element).closest(".lights"))
+                setMode(expanded ? "normal" : "max");
+            }}
           >
             <div className="lights">
               <button
@@ -437,6 +495,7 @@ export default function Terminal() {
                 <Minus />
               </button>
               <button
+                ref={resize}
                 aria-label={expanded ? "Restore window" : "Maximize terminal"}
                 title={expanded ? "Restore" : "Maximize"}
                 onClick={() => setMode(expanded ? "normal" : "max")}
@@ -446,6 +505,7 @@ export default function Terminal() {
             </div>
             <button
               className="shellTitle"
+              title={mode === "min" ? "Restore terminal" : "Focus command line"}
               onClick={() =>
                 mode === "min" ? setMode("normal") : field.current?.focus()
               }
@@ -458,8 +518,14 @@ export default function Terminal() {
             className="shellScreen"
             ref={screen}
             onClick={(e) => {
+              // Commands in older output should run in the current directory.
+              const target = e.target as Element;
+              const command = target.closest<HTMLButtonElement>(
+                "button[data-command]",
+              )?.dataset.command;
+              if (command) return run(command);
               if (
-                !(e.target as Element).closest("a,button,input") &&
+                !target.closest("a,button,input") &&
                 !window.getSelection()?.toString()
               )
                 field.current?.focus();
@@ -473,10 +539,8 @@ export default function Terminal() {
                 <Prompt cwd={home} />
                 ls{listing(home)}
                 <div className="hint">
-                  Type <button onClick={() => run("help")}>help</button> for
-                  commands or{" "}
-                  <button onClick={() => run("theme")}>theme</button> to choose
-                  a scene.
+                  Type <button data-command="help">help</button> for commands or{" "}
+                  <button data-command="theme">theme</button> to choose a scene.
                 </div>
               </>
             )}
@@ -501,6 +565,8 @@ export default function Terminal() {
               <span className="shellField">
                 <input
                   aria-label="Terminal command"
+                  aria-keyshortcuts="ArrowUp ArrowDown Control+L"
+                  placeholder=" "
                   ref={field}
                   onKeyDown={keydown}
                   autoComplete="off"
@@ -514,9 +580,34 @@ export default function Terminal() {
                 />
                 {!input && <i />}
               </span>
+              <div className="shellKeys">
+                <button
+                  type="button"
+                  aria-label="Previous command"
+                  onClick={() => recall(-1)}
+                  disabled={!index.current}
+                >
+                  <ArrowUp />
+                </button>
+                <button
+                  type="button"
+                  aria-label="Next command"
+                  onClick={() => recall(1)}
+                  disabled={index.current === history.current.length}
+                >
+                  <ArrowDown />
+                </button>
+                <button
+                  type="submit"
+                  aria-label="Run command"
+                  disabled={!input.trim()}
+                >
+                  <CornerDownLeft />
+                </button>
+              </div>
             </form>
           </div>
-        </div>
+        </WindowFrame>
       )}
     </section>
   );

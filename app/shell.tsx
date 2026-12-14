@@ -1,7 +1,7 @@
 "use client";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import {
   Moon,
   Sun,
@@ -13,8 +13,11 @@ import {
   Copy,
   Check,
   MapPin,
+  Images,
 } from "lucide-react";
 import Sound from "./sound";
+import { themeOptions } from "./themes";
+import { transition, useSceneChoice } from "./use-scene-choice";
 import { Socials, mail } from "./social";
 const pages = ["Home", "Projects", "Experience", "Skills", "About"];
 export function changeTheme() {
@@ -25,23 +28,100 @@ export function changeTheme() {
       localStorage.sky = root.dataset.sky;
     } catch {}
   }
-  if (
-    document.startViewTransition &&
-    !matchMedia("(prefers-reduced-motion:reduce)").matches
-  ) {
-    // Resizing the window can cancel the animation after the theme changes.
-    const transition = document.startViewTransition(flip);
-    void transition.ready.catch(() => {});
-  } else flip();
+  transition(flip);
+}
+function ScenePicker() {
+  const [active, select] = useSceneChoice();
+  const trigger = useRef<HTMLButtonElement>(null);
+  const popover = useRef<HTMLDivElement>(null);
+  return (
+    <>
+      <button
+        className="artSwitch"
+        ref={trigger}
+        title="Change scene"
+        aria-label="Change scene"
+        popoverTarget="sceneMenu"
+      >
+        <Images size={21} />
+      </button>
+      <div
+        id="sceneMenu"
+        ref={popover}
+        popover="auto"
+        aria-label="Scenes"
+        role="group"
+      >
+        <div className="pickerHeading">
+          Choose a scene
+          <button
+            popoverTarget="sceneMenu"
+            popoverTargetAction="hide"
+            aria-label="Close scenes"
+          >
+            <X size={19} />
+          </button>
+        </div>
+        <div className="pickerGrid">
+          {["temple", ...themeOptions.filter((name) => name !== "temple")].map(
+            (name) => (
+              <button
+                key={name}
+                className={"choice " + name}
+                aria-pressed={active === name}
+                style={{ backgroundImage: "url(/" + name + "-thumb.webp)" }}
+                onClick={() => {
+                  select(name);
+                  popover.current?.hidePopover();
+                  trigger.current?.focus({ preventScroll: true });
+                }}
+              >
+                {name}
+                {active === name && <Check size={16} />}
+              </button>
+            ),
+          )}
+        </div>
+      </div>
+    </>
+  );
 }
 export function Navigation() {
   const path = usePathname(),
     [open, set] = useState(false);
   useEffect(() => set(false), [path]);
+  const menu = useRef<HTMLElement>(null),
+    toggle = useRef<HTMLButtonElement>(null);
+  useEffect(() => {
+    if (!open) return;
+    menu.current?.querySelector("a")?.focus({ preventScroll: true });
+    const outside = (e: Event) => {
+      if (
+        !menu.current?.contains(e.target as Node) &&
+        !toggle.current?.contains(e.target as Node)
+      )
+        set(false);
+    };
+    const desktop = matchMedia("(min-width:901px)");
+    const dismiss = () => set(false);
+    desktop.addEventListener("change", dismiss);
+    document.addEventListener("pointerdown", outside);
+    document.addEventListener("focusin", outside);
+    return () => {
+      desktop.removeEventListener("change", dismiss);
+      document.removeEventListener("pointerdown", outside);
+      document.removeEventListener("focusin", outside);
+    };
+  }, [open]);
   return (
     <header
       className={path === "/" || path === "/contact" ? "floating" : ""}
-      onKeyDown={(e) => e.key === "Escape" && set(false)}
+      onKeyDown={(e) => {
+        if (e.key === "Escape" && open) {
+          set(false);
+          toggle.current?.focus();
+        }
+      }}
     >
       <Link
         href="/"
@@ -51,7 +131,12 @@ export function Navigation() {
       >
         AS<span>.</span>
       </Link>
-      <nav className={open ? "expanded" : ""}>
+      <nav
+        ref={menu}
+        id="mainNavigation"
+        aria-label="Main"
+        className={open ? "expanded" : ""}
+      >
         {pages.map((p, i) => {
           const href = i ? "/" + p.toLowerCase() : "/";
           return (
@@ -71,6 +156,7 @@ export function Navigation() {
       </nav>
       <div className="utilities">
         <Sound />
+        <ScenePicker />
         <button
           className="switch"
           onClick={changeTheme}
@@ -84,6 +170,8 @@ export function Navigation() {
         </Link>
         <button
           className="hamburger"
+          ref={toggle}
+          aria-controls="mainNavigation"
           aria-label="Menu"
           aria-expanded={open}
           onClick={() => set(!open)}
@@ -156,7 +244,14 @@ export function End() {
       <div className="footbar">
         <Socials />
         <small>© {new Date().getFullYear()} Aryan Singh</small>
-        <button onClick={() => window.scrollTo({ top: 0 })}>
+        <button
+          onClick={() => {
+            document
+              .querySelector<HTMLElement>("header .sign")
+              ?.focus({ preventScroll: true });
+            window.scrollTo({ top: 0 });
+          }}
+        >
           Back to top <ArrowUp size={17} />
         </button>
       </div>

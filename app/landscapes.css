@@ -1,0 +1,272 @@
+.skipLink {
+  position: fixed;
+  top: 14px;
+  left: var(--side);
+  z-index: 100;
+  background: var(--ink);
+  color: var(--paper);
+  padding: 10px 18px;
+  border-radius: 6px;
+  translate: 0 -180%;
+}
+.skipLink:focus {
+  translate: 0;
+}
+#main:focus {
+  outline: none;
+}
+nav.expanded {
+  max-height: calc(100dvh - 72px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+.utilities :is(.sound, .switch, .hamburger, .artSwitch) {
+  min-height: 40px;
+  justify-content: center;
+  position: relative;
+}
+.utilities :is(.sound, .switch, .hamburger, .artSwitch)::before {
+  content: "";
+  position: absolute;
+  inset: 0 -6px;
+}
+.artSwitch:hover svg {
+  transform: rotate(-10deg);
+}
+#sceneMenu {
+  position: fixed;
+  inset: clamp(68px, 5vw, 99px) var(--side) auto auto;
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  width: min(380px, calc(100vw - 2 * var(--side)));
+  border: 1px solid var(--rule);
+  border-radius: 16px;
+  box-shadow:
+    0 24px 70px #120d072b,
+    0 4px 9px #19140712;
+  max-height: calc(100dvh - 100px);
+  overscroll-behavior: contain;
+  padding: 0 18px 18px;
+}
+#sceneMenu:popover-open {
+  animation: unfold 0.25s ease-out;
+}
+.pickerHeading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font: 600 27px/1.2 var(--big);
+  letter-spacing: -0.035em;
+  padding-block: 11px;
+}
+.pickerHeading button {
+  width: 36px;
+  height: 36px;
+  justify-content: center;
+}
+.pickerGrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 11px;
+}
+.choice {
+  height: clamp(76px, 12vh, 108px);
+  isolation: isolate;
+  position: relative;
+  background-position: 83% center;
+  background-size: cover;
+  border-radius: 8px;
+  color: white;
+  font-size: 14px;
+  font-weight: 650;
+  padding: 10px 12px;
+  text-transform: capitalize;
+  align-items: end;
+  justify-content: space-between;
+  transition: transform 0.3s;
+}
+.choice::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  background: linear-gradient(transparent 40%, #100c09df);
+}
+.choice:hover {
+  color: white;
+  transform: translateY(-2px);
+}
+.choice[aria-pressed="true"] {
+  outline: 2px solid var(--lit);
+  outline-offset: 2px;
+}
+.choice:focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: 3px;
+}
+.choice.temple {
+  grid-column: 1/-1;
+  grid-row: 1;
+  background-position: 80% 42%;
+}
+@media (min-width: 901px) and (max-width: 1060px) {
+  nav {
+    left: 41%;
+    gap: 16px;
+  }
+  .utilities {
+    gap: 13px;
+  }
+}
+@media (max-width: 460px) {
+  .utilities {
+    gap: 14px;
+  }
+  .artSwitch svg {
+    width: 19px;
+  }
+}
+@media (max-width: 362px) {
+  .utilities {
+    gap: 11px;
+  }
+  .talk {
+    padding-inline: 10px;
+  }
+  .talk svg {
+    display: none;
+  }
+}
+:root[data-scene="temple"] {
+  --lit: #b61126;
+  --paper: #f7f0e6;
+  --sky: #eddbc8;
+  --ink: #211d1b;
+  --painting: url(/temple.webp);
+  --glow: #ff676a;
+  --terminal: #221b1c;
+  --dirTint: #ffd9ac;
+}
+:root[data-scene="temple"][data-sky="night"] {
+  --lit: #ff5b61;
+  --paper: #161515;
+  --sky: #151415;
+  --ink: #f7ece1;
+  --painting: url(/temple-night.webp);
+}
+:root[data-scene="beacon"] {
+  --lit: #09665e;
+  --paper: #f7f2e6;
+  --sky: #fae9cb;
+  --ink: #112d38;
+  --painting: url(/beacon.webp);
+  --glow: #88e0c6;
+  --terminal: #10242c;
+  --dirTint: #ffca83;
+}
+:root[data-scene="beacon"][data-sky="night"] {
+  --lit: #83dcca;
+  --paper: #101f2b;
+  --sky: #021d35;
+  --ink: #fff1dc;
+  --painting: url(/beacon-night.webp);
+}
+:root[data-scene="orbit"] {
+  --lit: #704287;
+  --paper: #f9f1eb;
+  --sky: #f3e3d4;
+  --ink: #2d2138;
+  --painting: url(/orbit.webp);
+  --glow: #d3afff;
+  --terminal: #241e2d;
+  --dirTint: #ffcb9c;
+}
+:root[data-scene="orbit"][data-sky="night"] {
+  --lit: #d7b0ff;
+  --paper: #191421;
+  --sky: #21102f;
+  --ink: #fff2e6;
+  --painting: url(/orbit-night.webp);
+}
+:root:is([data-scene="temple"], [data-scene="beacon"], [data-scene="orbit"])
+  ::selection {
+  background: var(--lit);
+  color: var(--paper);
+}
+:root:is([data-scene="temple"], [data-scene="beacon"], [data-scene="orbit"]) {
+  --muted: color-mix(in srgb, var(--ink) 79%, var(--paper));
+  --rule: color-mix(in srgb, var(--ink) 25%, transparent);
+
+  .personal {
+    --pencil: var(--glow);
+  }
+  &[data-sky="night"] .personal {
+    --pencil: color-mix(in srgb, var(--lit) 55%, var(--paper));
+  }
+  .shellWindow {
+    --dir: var(--dirTint);
+    background: var(--terminal);
+  }
+  &[data-sky="night"] .shellWindow {
+    background: color-mix(in srgb, var(--terminal) 60%, black);
+  }
+  .shellBar {
+    background: linear-gradient(
+      color-mix(in srgb, var(--terminal) 82%, white),
+      color-mix(in srgb, var(--terminal) 90%, white)
+    );
+  }
+  .shellTitle svg {
+    color: var(--dir);
+  }
+  .shellPrompt b {
+    color: var(--glow);
+  }
+  .sunset,
+  .midnight {
+    mask-image: linear-gradient(transparent, black 12%);
+  }
+  /* Keep the left rim of the red sun clear of the name as the image scales. */
+
+  @media (min-width: 701px) and (min-aspect-ratio: 11/10) {
+    .cover .land {
+      width: clamp(100%, 208svh, 119%);
+      left: 51%;
+      transform: translateX(-51%);
+    }
+  }
+  @media (max-width: 700px) {
+    .cover:not(.contact) .land {
+      width: clamp(202vw, 128svh, 258vw);
+      left: 72%;
+      transform: translateX(-79%);
+    }
+  }
+  @media (min-width: 701px) and (max-aspect-ratio: 4/5) {
+    .cover:not(.contact) .land {
+      width: min(177vw, 136svh);
+      left: 70%;
+      transform: translateX(-77%);
+    }
+  }
+  .reopen {
+    background: var(--terminal);
+    color: var(--glow);
+  }
+  figure div {
+    background-position: 89% center;
+  }
+}
+@media (max-width: 340px) {
+  .utilities {
+    gap: 9px;
+  }
+  .talk {
+    padding-inline: 8px;
+  }
+  .sign {
+    font-size: 29px;
+  }
+}

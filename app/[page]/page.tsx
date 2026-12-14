@@ -5,7 +5,8 @@ import { motto } from "../notes";
 import { Socials, mail } from "../social";
 import Title from "../title";
 import Scene from "../scene";
-import { Plus } from "lucide-react";
+import Link from "next/link";
+import { ArrowUpRight, Plus } from "lucide-react";
 import { notFound } from "next/navigation";
 const names = {
   about: "About me",
@@ -52,7 +53,11 @@ export default async function Page({ params }: Props) {
       {page === "experience" && (
         <div className="timeline">
           {experience.map(([dates, org, title, body]) => (
-            <article className="panel" key={org}>
+            <article
+              className="panel"
+              key={org}
+              id={title === "Design Head" ? "design" : undefined}
+            >
               <small>{dates}</small>
               <div>
                 <h3>{org}</h3>
@@ -66,7 +71,7 @@ export default async function Page({ params }: Props) {
       )}
       {page === "skills" && (
         <div className="toolkit">
-          {skills.map(([name, list], i) => (
+          {skills.map(([name, list, example, description, href], i) => (
             <details key={name} open={i === 0} className="panel">
               <summary>
                 <small>0{i + 1}</small>
@@ -78,6 +83,12 @@ export default async function Page({ params }: Props) {
                   <span key={tool}>{tool}</span>
                 ))}
               </div>
+              <Link className="skillExample" href={href}>
+                <strong>
+                  {example} <ArrowUpRight size={17} />
+                </strong>
+                {description}
+              </Link>
             </details>
           ))}
         </div>
@@ -86,14 +97,16 @@ export default async function Page({ params }: Props) {
         <div className="story">
           <figure className="lead">
             <div />
-            <figcaption className="hand" lang="la">{motto}</figcaption>
+            <figcaption className="hand" lang="la">
+              {motto}
+            </figcaption>
           </figure>
           <article className="lead">
             <h3>Hi, I’m Aryan.</h3>
             <p>
               I’m a full-stack developer and computer science student. I run
-              technical operations at Phasecor Healthcare and build websites
-              for clients.
+              technical operations at Phasecor Healthcare and build websites for
+              clients.
             </p>
             <p>
               My favorite part comes right after “it works.” That’s when I get
@@ -102,9 +115,9 @@ export default async function Page({ params }: Props) {
               still check a document if the model times out?
             </p>
             <p>
-              I’m the kind of developer who gives the underline beneath his
-              name its own animation. In 2026, I led a team of eight designers
-              for Model Business Summit and Zephyr.
+              I’m the kind of developer who gives the underline beneath his name
+              its own animation. In 2026, I led a team of eight designers for
+              Model Business Summit and Zephyr.
             </p>
             <Resume />
           </article>
