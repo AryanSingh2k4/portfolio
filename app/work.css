@@ -99,6 +99,11 @@ main > :is(.experience, .skills) {
   display: block;
   aspect-ratio: 3/2;
   background: url(/experience-prints.webp) left top / 201% auto;
+  background: image-set(
+      url("/experience-prints.avif") type("image/avif"),
+      url("/experience-prints.webp") type("image/webp")
+    )
+    left top / 201% auto;
 }
 #purplotus .engraving, .print-purplotus .engraving { background-position: right top; }
 #freelance .engraving, .print-freelance .engraving { background-position: left bottom; }

@@ -278,6 +278,14 @@ nav.expanded {
 [data-sky="night"] .pickerGrid .choice {
   background-image: var(--night-print);
 }
+@supports (background-image: image-set(url("/temple-thumb.avif") type("image/avif"))) {
+  .pickerGrid .choice {
+    background-image: var(--day-print-set);
+  }
+  [data-sky="night"] .pickerGrid .choice {
+    background-image: var(--night-print-set);
+  }
+}
 .sceneTools {
   display: flex;
   align-items: center;
@@ -307,5 +315,45 @@ nav.expanded {
   }
   #sceneMenu {
     padding-inline: 13px;
+  }
+}
+
+/* Serve AVIF where it is supported, with the optimized WebP as a fallback. */
+@supports (background-image: image-set(url("/temple.avif") type("image/avif"))) {
+  :root[data-scene="temple"] {
+    --painting: image-set(
+      url("/temple.avif") type("image/avif"),
+      url("/temple.webp") type("image/webp")
+    );
+  }
+  :root[data-scene="temple"][data-sky="night"] {
+    --painting: image-set(
+      url("/temple-night.avif") type("image/avif"),
+      url("/temple-night.webp") type("image/webp")
+    );
+  }
+  :root[data-scene="beacon"] {
+    --painting: image-set(
+      url("/beacon.avif") type("image/avif"),
+      url("/beacon.webp") type("image/webp")
+    );
+  }
+  :root[data-scene="beacon"][data-sky="night"] {
+    --painting: image-set(
+      url("/beacon-night.avif") type("image/avif"),
+      url("/beacon-night.webp") type("image/webp")
+    );
+  }
+  :root[data-scene="orbit"] {
+    --painting: image-set(
+      url("/orbit.avif") type("image/avif"),
+      url("/orbit.webp") type("image/webp")
+    );
+  }
+  :root[data-scene="orbit"][data-sky="night"] {
+    --painting: image-set(
+      url("/orbit-night.avif") type("image/avif"),
+      url("/orbit-night.webp") type("image/webp")
+    );
   }
 }

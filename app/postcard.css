@@ -123,3 +123,36 @@
     margin: auto;
   }
 }
+
+@supports (background-image: image-set(url("/coder.avif") type("image/avif"))) {
+  [data-scene="coder"] .printPicture {
+    background-image: image-set(
+      url("/coder.avif") type("image/avif"),
+      url("/coder.webp") type("image/webp")
+    );
+  }
+  [data-scene="coder"][data-sky="night"] .printPicture {
+    background-image: image-set(
+      url("/coder-night.avif") type("image/avif"),
+      url("/coder-night.webp") type("image/webp")
+    );
+  }
+  [data-scene="knight"] .printPicture {
+    background-image: image-set(
+      url("/knight.avif") type("image/avif"),
+      url("/knight.webp") type("image/webp")
+    );
+  }
+  [data-scene="knight"][data-sky="night"] .printPicture {
+    background-image: image-set(
+      url("/knight-night.avif") type("image/avif"),
+      url("/knight-night.webp") type("image/webp")
+    );
+  }
+  .stamp {
+    background-image: var(--day-print-set);
+  }
+  [data-sky="night"] .stamp {
+    background-image: var(--night-print-set);
+  }
+}

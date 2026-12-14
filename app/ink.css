@@ -1159,3 +1159,59 @@ main > .inner:not(#selected) {
     }
   }
 }
+
+/* Serve AVIF where it is supported, with the optimized WebP as a fallback. */
+@supports (background-image: image-set(url("/coder.avif") type("image/avif"))) {
+  .sunset {
+    background-image:
+      linear-gradient(to right, #fff0d5bf, transparent 66%),
+      image-set(
+        url("/coder.avif") type("image/avif"),
+        url("/coder.webp") type("image/webp")
+      );
+  }
+  .midnight {
+    background-image: image-set(
+      url("/coder-night.avif") type("image/avif"),
+      url("/coder-night.webp") type("image/webp")
+    );
+  }
+  :root[data-scene="knight"] .sunset {
+    background-image:
+      linear-gradient(90deg, #ffebcc99, transparent 60%),
+      image-set(
+        url("/knight.avif") type("image/avif"),
+        url("/knight.webp") type("image/webp")
+      );
+  }
+  :root[data-scene="knight"] .midnight {
+    background-image: image-set(
+      url("/knight-night.avif") type("image/avif"),
+      url("/knight-night.webp") type("image/webp")
+    );
+  }
+  :root[data-scene="ronin"] {
+    --painting: image-set(
+      url("/ronin.avif") type("image/avif"),
+      url("/ronin.webp") type("image/webp")
+    );
+  }
+  :root[data-scene="ronin"][data-sky="night"] {
+    --painting: image-set(
+      url("/ronin-night.avif") type("image/avif"),
+      url("/ronin-night.webp") type("image/webp")
+    );
+  }
+  :root[data-scene="alchemist"] {
+    --painting: image-set(
+      url("/alchemist.avif") type("image/avif"),
+      url("/alchemist.webp") type("image/webp")
+    );
+  }
+  :root[data-scene="alchemist"][data-sky="night"] {
+    --painting: image-set(
+      url("/alchemist-night.avif") type("image/avif"),
+      url("/alchemist-night.webp") type("image/webp")
+    );
+  }
+}
