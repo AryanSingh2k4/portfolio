@@ -20,37 +20,37 @@
   {
     "name": "careflow",
     "language": "TypeScript",
-    "homepage": "https://careflow-steel.vercel.app",
+    "homepage": "https://med-careflow.vercel.app",
     "fork": false
   },
   {
     "name": "CodeBot",
     "language": "TypeScript",
-    "homepage": null,
+    "homepage": "https://the-code-bot.vercel.app",
     "fork": false
   },
   {
     "name": "CodeMorph",
     "language": "TypeScript",
-    "homepage": null,
+    "homepage": "https://gitcodemorph.vercel.app",
     "fork": false
   },
   {
     "name": "drift",
     "language": "Kotlin",
-    "homepage": null,
+    "homepage": "https://driftgg.vercel.app",
     "fork": false
   },
   {
     "name": "drift-web",
     "language": "TypeScript",
-    "homepage": null,
+    "homepage": "https://driftgg.vercel.app",
     "fork": false
   },
   {
     "name": "drop-line",
     "language": "TypeScript",
-    "homepage": null,
+    "homepage": "https://droplinegg.vercel.app",
     "fork": false
   },
   {
@@ -62,19 +62,19 @@
   {
     "name": "into-the-woods",
     "language": "TypeScript",
-    "homepage": null,
+    "homepage": "https://itw-inque.vercel.app",
     "fork": false
   },
   {
     "name": "Job-Seeker",
     "language": "Python",
-    "homepage": null,
+    "homepage": "https://job-seeker-gg.vercel.app",
     "fork": false
   },
   {
     "name": "job-seeker-website",
     "language": "TypeScript",
-    "homepage": null,
+    "homepage": "https://job-seeker-gg.vercel.app",
     "fork": false
   },
   {
@@ -86,7 +86,7 @@
   {
     "name": "NFTicketing",
     "language": "JavaScript",
-    "homepage": null,
+    "homepage": "https://nftticketing.vercel.app",
     "fork": false
   },
   {
@@ -110,13 +110,13 @@
   {
     "name": "portfolio",
     "language": "JavaScript",
-    "homepage": null,
+    "homepage": "https://aryan-singh.me",
     "fork": false
   },
   {
     "name": "register",
     "language": "JavaScript",
-    "homepage": "https://docs.is-a.dev",
+    "homepage": null,
     "fork": true
   },
   {
@@ -128,7 +128,7 @@
   {
     "name": "sahayata",
     "language": "TypeScript",
-    "homepage": null,
+    "homepage": "https://sahayata-rescueconnect.vercel.app",
     "fork": false
   },
   {
