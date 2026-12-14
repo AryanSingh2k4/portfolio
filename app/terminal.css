@@ -28,6 +28,7 @@
   width: 100%;
   min-width: 0;
   margin: auto;
+  scroll-margin-block: 18px;
 }
 [data-sky="night"] .shellWindow {
   background: #0c1015;
@@ -100,6 +101,7 @@
 .shellScreen {
   height: clamp(480px, 32vw, 630px);
   overflow: auto;
+  overflow-anchor: none;
   cursor: text;
   scrollbar-color: #615e58 transparent;
   padding: 1.45em 1.8em;
@@ -379,57 +381,13 @@ html:has(.shellWindow.max[open]) {
 .shellGuide .hand svg {
   width: 1.85em;
 }
-.sceneChoices {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: clamp(9px, 1vw, 28px);
-}
-.sceneChoices button {
-  min-width: 0;
-  flex-direction: column;
-  font: 500 clamp(12px, 0.91vw, 19px) var(--type);
-  gap: 0.55em;
-}
-.sceneChoices .temple {
-  grid-column: span 2;
-}
-.sceneChoices .temple span {
-  aspect-ratio: auto;
-  flex: 1;
-  background-position: 80% center;
-}
-.sceneChoices span {
-  display: flex;
-  justify-content: flex-end;
-  align-items: flex-end;
-  width: 100%;
-  aspect-ratio: 1.66;
-  border-radius: 7px;
-  background: var(--rule) 95% 43% / cover;
-  transition: transform 0.32s;
-}
-.sceneChoices button:hover span {
-  transform: translateY(-4px) rotate(-2deg);
-}
-.sceneChoices button[aria-pressed="true"] {
-  color: var(--lit);
-}
-.sceneChoices button[aria-pressed="true"] span {
-  outline: 2px solid var(--lit);
-  outline-offset: 3px;
-}
-.sceneChoices svg {
-  background: var(--lit);
-  color: var(--paper);
-  border-radius: 50%;
-  padding: 2px;
-  stroke-width: 3;
-  margin: 4px;
-}
-.sceneList button {
+.shellResult button[data-command] {
   color: var(--accent);
+  text-underline-offset: 0.2em;
   text-decoration: underline;
-  text-underline-offset: 3px;
+}
+.shellGuide .hand:hover svg {
+  transform: translate(4px, 4px) rotate(12deg);
 }
 @media (max-width: 1140px) {
   .shellScreen {
@@ -459,16 +417,12 @@ html:has(.shellWindow.max[open]) {
     grid-row: 2;
   }
   .quickCommands {
-    grid-row: 3;
+    grid-column: 2;
+    grid-row: 1/4;
   }
   .shellGuide .hand {
-    grid-column: 2;
-    grid-row: 1/3;
+    grid-column: 1;
     margin: 0;
-    align-self: center;
-  }
-  .sceneChoices {
-    align-self: start;
   }
 }
 @media (max-width: 780px) {
@@ -480,10 +434,6 @@ html:has(.shellWindow.max[open]) {
   }
   .shellGuide p {
     max-width: none;
-  }
-  .sceneChoices {
-    max-width: 450px;
-    gap: 12px;
   }
   .quickCommands button {
     min-height: 43px;

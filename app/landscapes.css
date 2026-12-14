@@ -272,11 +272,10 @@ nav.expanded {
 #sceneMenu {
   padding-bottom: 6px;
 }
-.pickerGrid .choice,
-.sceneChoices button span {
+.pickerGrid .choice {
   background-image: var(--day-print);
 }
-[data-sky="night"] :is(.pickerGrid .choice, .sceneChoices button span) {
+[data-sky="night"] .pickerGrid .choice {
   background-image: var(--night-print);
 }
 .sceneTools {

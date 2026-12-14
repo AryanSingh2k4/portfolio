@@ -9,7 +9,6 @@ import {
 import {
   ArrowDown,
   ArrowUp,
-  Check,
   CornerDownLeft,
   Folder,
   Terminal as Icon,
@@ -20,9 +19,7 @@ import {
 } from "lucide-react";
 import { commands, projectFilters, response } from "./commands";
 import { notes } from "./notes";
-import { changeTheme } from "./shell";
-import { themeOptions, thumbnail } from "./themes";
-import { useSceneChoice } from "./use-scene-choice";
+import { HiddenFiles, Secret, isSecret } from "./secrets";
 import { info } from "./data";
 import { github } from "./social";
 import "./terminal.css";
@@ -57,7 +54,6 @@ function resolve(cwd: string, arg: string) {
   }
   return "/" + parts.join("/");
 }
-const scenes = [...themeOptions, "day", "night"];
 
 function complete(input: string, cwd: string) {
   const start = input.slice(0, input.lastIndexOf(" ") + 1);
@@ -65,7 +61,6 @@ function complete(input: string, cwd: string) {
   const cmd = start.trim().toLowerCase().split(/\s+/)[0];
   let options: string[];
   if (!start) options = commands;
-  else if (cmd === "theme") options = scenes;
   else if (cmd === "projects") options = projectFilters;
   else if (["cd", "ls", "cat"].includes(cmd)) {
     const prefix = token.slice(0, token.lastIndexOf("/") + 1);
@@ -88,6 +83,7 @@ function read(path: string) {
     return "cat: " + display(path) + ": Is a directory";
   const base = path.slice(0, path.lastIndexOf("/")),
     name = path.slice(path.lastIndexOf("/") + 1);
+  if (base === home && name === ".secrets") return <HiddenFiles />;
   if (base === home && paths.includes(name))
     return response(name.split(".")[0]);
   const file = files.find((f) => f.name === name);
@@ -203,7 +199,8 @@ export default function Terminal() {
     resize = useRef<HTMLButtonElement>(null),
     modal = useRef<HTMLDialogElement>(null),
     screen = useRef<HTMLDivElement>(null);
-  const [active, select] = useSceneChoice();
+  const last = entries[entries.length - 1];
+  const program = last?.command.toLowerCase();
   const expanded = mode === "max";
   const previousMode = useRef(mode);
   useLayoutEffect(() => {
@@ -224,12 +221,13 @@ export default function Terminal() {
     const el = screen.current;
     if (el) el.scrollTop = el.scrollHeight;
   }, [entries, mode]);
-  function listing(path: string) {
+  function listing(path: string, hidden = false) {
     if (path !== home && path !== directory)
       return "ls: " + display(path) + ": No such directory";
+    const names = hidden && path === home ? [...paths, ".secrets"] : contents(path);
     return (
       <div className="dirList">
-        {contents(path).map((name) => (
+        {names.map((name) => (
           <button
             key={name}
             className={name.endsWith("/") ? "folder" : ""}
@@ -258,12 +256,7 @@ export default function Terminal() {
     }
     let output: ReactNode = null;
     const arg = args.join(" ");
-    const choice = cmd === "theme" ? arg : cmd;
-    switch (
-      themeOptions.includes(cmd) || ["themes", "day", "night"].includes(cmd)
-        ? "theme"
-        : cmd
-    ) {
+    switch (cmd) {
       case "":
         break;
       case "pwd":
@@ -287,6 +280,7 @@ export default function Terminal() {
       case "ls":
         output = listing(
           resolve(cwd, args.filter((a) => !a.startsWith("-")).join(" ")),
+          args.some(a => /^-[a-z]*a/.test(a)),
         );
         break;
       case "cd": {
@@ -298,50 +292,15 @@ export default function Terminal() {
       case "cat":
         output = arg ? read(resolve(cwd, arg)) : "usage: cat <filename>";
         break;
-      case "theme": {
-        if (themeOptions.includes(choice)) {
-          select(choice);
-          output = (
-            <>
-              Scene changed to <b>{choice}</b>.
-            </>
-          );
-          field.current?.blur();
-          setMode("normal");
-          if (location.hash === "#terminal") {
-            window.history.replaceState(
-              null,
-              "",
-              location.pathname + location.search,
-            );
-          }
-          requestAnimationFrame(() => {
-            const cover = document.querySelector<HTMLElement>(".cover");
-            cover?.focus({ preventScroll: true });
-            cover?.scrollIntoView({ block: "start" });
-          });
-        } else if (choice === "day" || choice === "night") {
-          if ((document.documentElement.dataset.sky || "day") !== choice)
-            changeTheme();
-          output =
-            choice === "day" ? "Day mode enabled." : "Night mode enabled.";
-        } else {
-          output = (
-            <>
-              {arg ? "Unknown scene. " : ""}Choose a scene or type its name.
-              <div className="dirList sceneList">
-                {scenes.map((name) => (
-                  <button key={name} data-command={name}>
-                    {name}
-                  </button>
-                ))}
-              </div>
-            </>
-          );
-        }
+      case "secrets":
+        output = <HiddenFiles />;
         break;
-      }
+      case "theme":
+      case "themes":
+        output = "Use the picture icon in the header to change the scene.";
+        break;
       default:
+        if (isSecret(key)) break;
         output = commands.includes(cmd)
           ? response(key)
           : "zsh: command not found: " + cmd + "  (try help)";
@@ -385,12 +344,10 @@ export default function Terminal() {
   }
   function shortcut(name: string) {
     setMode("normal");
-    run(name);
-    if (!themeOptions.includes(name)) {
-      requestAnimationFrame(() =>
-        screen.current?.scrollIntoView({ block: "nearest" }),
-      );
-    }
+    run(name === "ls -a" && cwd !== home ? "ls -a ~" : name);
+    requestAnimationFrame(() =>
+      screen.current?.parentElement?.scrollIntoView({ block: "nearest" }),
+    );
   }
   function close() {
     setMode("closed");
@@ -419,7 +376,7 @@ export default function Terminal() {
         </p>
         <div className="quickCommands">
           {[
-            ["help", "List every command"],
+            ["help", "Browse commands"],
             ["projects ai", "Browse my AI work"],
             ["whoami", "Get to know me"],
             ["quote", "Notes to self"],
@@ -431,27 +388,12 @@ export default function Terminal() {
             </button>
           ))}
         </div>
-        <div className="hand">
-          Change the scene
+        <button className="hand" onClick={() => shortcut("ls -a")}>
+          Psst… try ls -a
           <svg viewBox="0 0 110 56" aria-hidden>
             <path d="M4 19C71 -9 60 47 42 29S93 7 100 47M84 38L101 49L106 29" />
           </svg>
-        </div>
-        <div className="sceneChoices">
-          {themeOptions.map((name) => (
-            <button
-              key={name}
-              className={name}
-              aria-pressed={name === active}
-              onClick={() => shortcut(name)}
-            >
-              <span style={thumbnail(name)}>
-                {name === active && <Check size={16} />}
-              </span>
-              {name}
-            </button>
-          ))}
-        </div>
+        </button>
       </div>
       {mode === "closed" ? (
         <button
@@ -537,8 +479,7 @@ export default function Terminal() {
                 <Prompt cwd={home} />
                 ls{listing(home)}
                 <div className="hint">
-                  Type <button data-command="help">help</button> for commands or{" "}
-                  <button data-command="theme">theme</button> to choose a scene.
+                  Type <button data-command="help">help</button> for commands. Use Tab to complete.
                 </div>
               </>
             )}
@@ -553,6 +494,12 @@ export default function Terminal() {
                 </div>
               ))}
             </div>
+            {isSecret(program) && mode !== "min" && (
+              <Secret key={last.id} name={program} quit={() => {
+                run("");
+                field.current?.focus({ preventScroll: true });
+              }} />
+            )}
             <form
               onSubmit={(e) => {
                 e.preventDefault();

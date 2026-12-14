@@ -7,6 +7,8 @@ import { Navigation, End } from "./shell";
 import { themeOptions } from "./themes";
 import "./ink.css";
 import "./landscapes.css";
+import "./living.css";
+import LivingMargins from "./living-margins";
 export const metadata = {
   title: {
     default: "Aryan Singh | AI, Cybersecurity & Web Development",
@@ -41,6 +43,7 @@ export default function Root({ children }: { children: React.ReactNode }) {
           Skip to content
         </a>
         <Navigation />
+        <LivingMargins />
         {children}
         <End />
       </body>

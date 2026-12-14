@@ -1,0 +1,44 @@
+.process {
+  margin-top: clamp(18px, 1.8vw, 34px);
+  padding-block: clamp(12px, 1.1vw, 24px);
+  background: radial-gradient(color-mix(in srgb, var(--ink) 15%, transparent) 0.8px, transparent 1px) center/12px 12px;
+  border-block: 1px solid var(--rule);
+}
+.processSketch {
+  display: block;
+  width: 100%;
+}
+.process ol {
+  padding: 0;
+  margin: 0.5em 0 0;
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  text-align: center;
+  font: 650 clamp(16px, 1.65vw, 30px)/1.08 var(--pen);
+}
+.signal {
+  offset-path: path("M159 57q39-21 81 0");
+  animation: sendSignal 4s ease-in-out infinite both;
+}
+.processSketch > g:nth-child(2) .signal {
+  animation-delay: 1.8s;
+}
+.scanBar { animation: readDoc 2.2s ease-in-out infinite alternate; }
+.lens { animation: seek 4s ease-in-out infinite; }
+@keyframes sendSignal {
+  0% { offset-distance: 0%; opacity: 0; }
+  9%, 34% { opacity: 1; }
+  45%, 100% { offset-distance: 100%; opacity: 0; }
+}
+@keyframes readDoc {
+  from { transform: translateY(-25px); }
+  to { transform: translateY(25px); }
+}
+@keyframes seek {
+  0%, 12%, 90%, 100% { transform: translate(-25px, 13px); }
+  37%, 72% { transform: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .signal { display: none; }
+}

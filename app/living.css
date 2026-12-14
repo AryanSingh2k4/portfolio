@@ -1,0 +1,145 @@
+/* Keep all moving ink in the outer margins and behind opaque sections. */
+body { isolation: isolate; }
+.margins {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: -1;
+  color: var(--lit);
+  overflow: hidden;
+  mask-image: linear-gradient(transparent 8%, black 24% 85%, transparent);
+}
+.marginArt {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: var(--side);
+  overflow: hidden;
+}
+.marginArt:first-child { left: 0; }
+.marginArt:last-child { right: 0; transform: scaleX(-1); }
+.drifter {
+  position: absolute;
+  top: -44px;
+  left: 40%;
+  width: clamp(14px, 1.3vw, 28px);
+  animation: passBy 24s -5s linear infinite;
+}
+.drifter:nth-of-type(2) { animation-duration: 19s; animation-delay: -9s; scale: 0.7; left: 23%; }
+.drifter:nth-of-type(3) { animation-duration: 33s; animation-delay: -20s; scale: 0.56; left: 52%; }
+.drifter:nth-of-type(4) { animation-duration: 21s; animation-delay: -17s; scale: 0.85; left: 31%; }
+.drifter:nth-of-type(5) { animation-duration: 27s; animation-delay: -25s; scale: 0.5; }
+.marginArt:last-child .drifter {
+  animation-duration: 26s;
+}
+.drifter svg {
+  width: 100%;
+  opacity: 0.52;
+  animation: flutter 8s ease-in-out infinite alternate;
+}
+.drifter:nth-of-type(even) svg { animation-delay: -4s; }
+[data-scene="alchemist"] .drifter,
+[data-scene="beacon"] .drifter,
+[data-scene="coder"] .drifter { animation-direction: reverse; }
+:is([data-scene="coder"], [data-scene="beacon"]) .drifter svg {
+  animation-name: glide;
+  animation-duration: 4s;
+}
+[data-scene="beacon"] .drifter { width: clamp(16px, 1.8vw, 36px); }
+[data-scene="beacon"] .drifter svg { animation-duration: 2.4s; }
+[data-scene="orbit"] .drifter svg, [data-scene="alchemist"] .drifter svg {
+  animation-name: shimmer;
+  animation-duration: 3s;
+}
+@keyframes flutter {
+  0% { transform: translateX(-60%) rotate(-65deg) scaleX(0.72); }
+  42% { transform: translateX(57%) rotate(98deg) scaleX(1); }
+  72% { transform: translateX(2%) rotate(172deg) scaleX(0.27); }
+  100% { transform: translateX(-38%) rotate(241deg); }
+}
+@keyframes glide {
+  from { transform: translateX(-36%) rotate(-22deg); }
+  to { transform: translateX(28%) rotate(14deg); }
+}
+@keyframes shimmer {
+  from { transform: translateX(-34%) scale(0.6); opacity: 0.15; }
+  to { transform: translateX(44%); opacity: 0.85; }
+}
+@keyframes passBy { to { transform: translateY(calc(100dvh + 88px)); } }
+.constellation {
+  position: absolute;
+  top: 10%;
+  left: 20%;
+  width: 60%;
+  height: 90%;
+  opacity: 0.7;
+}
+.marginArt:last-child .constellation { top: -6%; }
+@supports (animation-timeline: scroll()) {
+  .constellation path {
+    stroke-dasharray: 1;
+    animation: connectStars linear both;
+    animation-timeline: scroll(root);
+  }
+  .marginArt {
+    animation: marginParallax linear both;
+    animation-timeline: scroll(root);
+  }
+  @keyframes connectStars { from { stroke-dashoffset: 0.9; } to { stroke-dashoffset: 0; } }
+  @keyframes marginParallax { to { translate: 0 -12vh; } }
+}
+@media (max-width: 760px) {
+  .drifter { width: 11px; }
+  .drifter:nth-of-type(even) { display: none; }
+  .drifter svg { opacity: 0.42; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .margins { display: none; }
+}
+body:has(.collection .paused) .margins * {
+  animation-play-state: paused;
+}
+footer {
+  padding-top: 0;
+}
+footer .closingScene {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  align-items: center;
+  margin-inline: calc(-1 * var(--side));
+  padding-left: var(--side);
+  overflow: hidden;
+  height: clamp(145px, 16vw, 370px);
+}
+.closingScene .scene {
+  width: clamp(424px, 48vw, 1100px);
+  inset: 0 0 0 auto;
+  pointer-events: none;
+  mask-image: linear-gradient(90deg, transparent 4%, black 52%), linear-gradient(transparent, black 27%);
+  mask-composite: intersect;
+}
+footer .closingScene .scene .land {
+  width: 100%;
+  height: auto;
+  left: auto;
+  right: 0;
+  bottom: -22%;
+  transform: none;
+  aspect-ratio: 1942/809;
+  max-height: none;
+}
+.closingScene .land:after { display: none; }
+.closingScene .land :is(.sunset,.midnight) {
+  mask: none;
+}
+footer .footbar { margin-top: 0; }
+@media (max-width: 700px) {
+  footer .closingScene { height: max(130px, 32vw); }
+  .closingScene .scene {
+    width: max(320px, 93vw);
+    mask-image: linear-gradient(90deg, transparent 46%, black 78%), linear-gradient(transparent, black 36%);
+  }
+  footer .closingScene .scene .land { bottom: -12%; }
+  .closingScene .invite { font-size: clamp(32px, 9vw, 43px); }
+}

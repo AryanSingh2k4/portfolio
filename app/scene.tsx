@@ -328,6 +328,10 @@ export default function Scene() {
       sync();
     });
     observer.observe(c);
+    // The gallery’s pause control also stops the footer landscape.
+    const gallery = c.closest("footer") && document.querySelector(".collection .filters")?.parentElement;
+    const pauseObserver = new MutationObserver(sync);
+    if (gallery) pauseObserver.observe(gallery, { attributes: true, attributeFilter: ["class"] });
     function point(e: PointerEvent) {
       const box = c.getBoundingClientRect();
       mx = (e.clientX - box.left) / box.width;
@@ -336,7 +340,7 @@ export default function Scene() {
     function sync() {
       cancelAnimationFrame(frame);
       window.removeEventListener("pointermove", point);
-      if (visible && !document.hidden && !reduce.matches) {
+      if (visible && !document.hidden && !reduce.matches && !gallery?.classList.contains("paused")) {
         window.addEventListener("pointermove", point);
         frame = requestAnimationFrame(paint);
       } else if (reduce.matches) ctx.clearRect(0, 0, c.width, c.height);
@@ -437,6 +441,7 @@ export default function Scene() {
       document.removeEventListener("visibilitychange", sync);
       reduce.removeEventListener("change", sync);
       observer.disconnect();
+      pauseObserver.disconnect();
       cancelAnimationFrame(frame);
       window.removeEventListener("pointermove", point);
     };

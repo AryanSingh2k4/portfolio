@@ -5,6 +5,7 @@ import { Socials } from "./social";
 import Title from "./title";
 import Scene from "./scene";
 import { Stories } from "./stories";
+import { WorkPreview } from "./work";
 import Terminal from "./terminal";
 import { larpNote } from "./notes";
 export default function Home() {
@@ -57,6 +58,7 @@ export default function Home() {
         </div>
         <Stories />
       </section>
+      <WorkPreview />
       <section className="personal panel">
         <div>
           <div className="hand">Note to self</div>
@@ -84,14 +86,12 @@ export default function Home() {
           </h2>
           <p>
             I set out to build a simple portfolio. Somewhere along the way, I
-            added a terminal that lets you summon a knight.
+            hid a game inside a terminal and taught flower petals how to land
+            on a knight’s shoulder.
           </p>
           <div className="buttons">
             <Link href="/about">
               My story <ArrowUpRight />
-            </Link>
-            <Link href="/experience">
-              Experience <ArrowUpRight />
             </Link>
             <Link href="/skills">
               Skills <ArrowUpRight />

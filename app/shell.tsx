@@ -18,6 +18,7 @@ import {
   Dices,
 } from "lucide-react";
 import Sound from "./sound";
+import Scene from "./scene";
 import { themeOptions, thumbnail } from "./themes";
 import {
   transition,
@@ -26,7 +27,7 @@ import {
 } from "./use-scene-choice";
 import { Socials, mail } from "./social";
 const pages = ["Home", "Projects", "Experience", "Skills", "About"];
-export function changeTheme() {
+function changeTheme() {
   const root = document.documentElement;
   function flip() {
     root.dataset.sky = root.dataset.sky === "night" ? "day" : "night";
@@ -297,9 +298,12 @@ export function End() {
   if (path === "/contact") return null;
   return (
     <footer>
-      <Link href="/contact" className="invite">
-        Let’s talk <ArrowUpRight />
-      </Link>
+      <div className="closingScene">
+        <Scene key={path} />
+        <Link href="/contact" className="invite">
+          Let’s talk <ArrowUpRight />
+        </Link>
+      </div>
       <div className="footbar">
         <Socials />
         <small>© {new Date().getFullYear()} Aryan Singh</small>

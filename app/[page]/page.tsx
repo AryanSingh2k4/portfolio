@@ -1,12 +1,10 @@
-import { experience, skills } from "../data";
+import { Career, Toolkit } from "../work";
 import { CopyEmail, Resume } from "../shell";
 import ContactForm from "../contact-form";
 import Postcard from "../postcard";
 import { Socials, mail } from "../social";
 import Title from "../title";
 import Scene from "../scene";
-import Link from "next/link";
-import { ArrowUpRight, Plus } from "lucide-react";
 import { notFound } from "next/navigation";
 const names = {
   about: "About me",
@@ -49,50 +47,12 @@ export default async function Page({ params }: Props) {
     );
   return (
     <section className={"inner " + page}>
-      <Title text={names[page]} />
-      {page === "experience" && (
-        <div className="timeline">
-          {experience.map(([dates, org, title, body]) => (
-            <article
-              className="panel"
-              key={org}
-              id={title === "Design Head" ? "design" : undefined}
-            >
-              <small>{dates}</small>
-              <div>
-                <h3>{org}</h3>
-                <strong>{title}</strong>
-                <p>{body}</p>
-              </div>
-            </article>
-          ))}
-          <Resume />
-        </div>
-      )}
-      {page === "skills" && (
-        <div className="toolkit">
-          {skills.map(([name, list, example, description, href], i) => (
-            <details key={name} open={i === 0} className="panel">
-              <summary>
-                <small>0{i + 1}</small>
-                {name}
-                <Plus />
-              </summary>
-              <div>
-                {list.split(",").map((tool) => (
-                  <span key={tool}>{tool}</span>
-                ))}
-              </div>
-              <Link className="skillExample" href={href}>
-                <strong>
-                  {example} <ArrowUpRight size={17} />
-                </strong>
-                {description}
-              </Link>
-            </details>
-          ))}
-        </div>
-      )}
+      <div className="pageHeading">
+        <Title text={names[page]} />
+        {page === "experience" && <Resume />}
+      </div>
+      {page === "experience" && <Career />}
+      {page === "skills" && <Toolkit />}
       {page === "about" && (
         <div className="story">
           <Postcard />

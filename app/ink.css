@@ -501,10 +501,6 @@ sup {
   letter-spacing: 0.025em;
   text-transform: uppercase;
 }
-.timeline strong {
-  margin-top: 12px;
-  display: block;
-}
 p {
   color: var(--muted);
   font-size: clamp(16px, 1.2vw, 24px);
@@ -662,14 +658,12 @@ footer {
   gap: 18px;
   flex-wrap: wrap;
 }
-.filters > div,
-.toolkit details > div {
+.filters > div {
   display: flex;
   gap: 9px;
   flex-wrap: wrap;
 }
-.filters button,
-.toolkit span {
+.filters button {
   padding: 9px 18px;
   border: 1px solid var(--rule);
   border-radius: 50px;
@@ -683,91 +677,11 @@ footer {
   border-bottom: 1px solid var(--rule);
   padding: 10px 0;
 }
-details,
-.timeline article {
-  border-top: 1px solid var(--rule);
-}
-summary {
-  font-family: var(--big);
-  cursor: pointer;
-  list-style: none;
-  display: flex;
-  align-items: center;
-  gap: 4vw;
-  font-size: clamp(22px, 2.1vw, 55px);
-  letter-spacing: -0.04em;
-  font-weight: 650;
-  padding: 24px 0;
-}
-summary::-webkit-details-marker {
-  display: none;
-}
-summary:hover,
-details[open] summary {
-  color: var(--lit);
-}
-summary svg {
-  margin-left: auto;
-}
-
-summary svg {
-  transition: transform 0.4s;
-}
-[open] summary svg {
-  transform: rotate(135deg);
-}
-details > div {
-  padding: 0 0 32px;
-  animation: unfold 0.42s both;
-}
 @keyframes unfold {
   from {
     opacity: 0;
     transform: translateY(-12px);
   }
-}
-.skillExample {
-  display: flex;
-  align-items: baseline;
-  flex-wrap: wrap;
-  gap: 8px 16px;
-  width: fit-content;
-  color: var(--muted);
-  padding-bottom: 32px;
-}
-.skillExample strong {
-  color: var(--lit);
-}
-.skillExample svg {
-  vertical-align: middle;
-}
-.skillExample:hover strong {
-  text-decoration: underline;
-  text-underline-offset: 4px;
-}
-.toolkit summary {
-  font-size: clamp(28px, 3.5vw, 76px);
-  padding: 3vw 0;
-}
-.toolkit summary svg {
-  height: 1em;
-  width: 1em;
-  flex-shrink: 0;
-}
-.toolkit span {
-  font-size: clamp(16px, 1.5vw, 27px);
-}
-.timeline article {
-  display: grid;
-  grid-template-columns: 30% 1fr;
-  padding: 3.5vw 0;
-}
-.timeline small {
-  padding-top: 9px;
-}
-.timeline strong {
-  color: var(--muted);
-  font-size: clamp(16px, 1.3vw, 30px);
 }
 .story {
   display: grid;
@@ -860,7 +774,6 @@ details > div {
   .scroll {
     display: none;
   }
-  .timeline article,
   .story {
     grid-template-columns: 1fr;
     padding: 32px 0;
@@ -992,13 +905,6 @@ details > div {
   .filters input {
     width: 100%;
   }
-  .toolkit summary {
-    padding: 22px 0;
-  }
-  .toolkit span {
-    font-size: 15px;
-    padding: 10px 12px;
-  }
   .inner h1 {
     font-size: 15vw;
   }
@@ -1048,12 +954,24 @@ header {
   position: absolute;
   top: 0;
 }
-main > .inner:has(> h1),
-main > .collection {
+main > .inner:not(#selected) {
   padding-top: calc(clamp(72px, 5vw, 94px) + clamp(22px, 2.3vw, 44px));
 }
 .inner h1 {
   letter-spacing: -0.012em;
+}
+.inner:is(.collection, .experience, .skills) h1 {
+  font-size: clamp(52px, 5.15vw, 94px);
+  line-height: 1.08;
+  /* Give Garamond's descenders space inside the animated reveal. */
+  padding: 0.025em 0.06em 0.24em 0;
+  margin: 0 0 -0.12em;
+  letter-spacing: -0.035em;
+}
+@media (max-width: 700px) {
+  .inner:is(.collection, .experience, .skills) h1 {
+    font-size: clamp(40px, 11.7vw, 58px);
+  }
 }
 @media (min-width: 701px) and (min-aspect-ratio: 11/10) and (max-aspect-ratio: 3/2) {
   .land {

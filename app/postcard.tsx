@@ -11,7 +11,7 @@ const messages: Record<string, string> = {
   coder:
     "I was going to put a few links here. Then I wrote a terminal. You can probably guess how the rest of this site happened.",
   knight:
-    "I built a terminal where you can type “knight” and make flowers fall. That’s my definition of a useful command.",
+    "I gave the knight a quiet place to rest. A few of the petals actually land on his shoulder. I spent longer on that than I’d care to admit.",
   ronin:
     "The more you larp, the less you larp. At some point you look up and the thing you were pretending to know how to build is running.",
   alchemist:

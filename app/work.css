@@ -1,0 +1,315 @@
+.experience .pageHeading, .skills .pageHeading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: clamp(22px, 2vw, 40px);
+}
+.pageHeading .btn {
+  padding: 0.7em 1.12em;
+  font-size: clamp(14px, 1.02vw, 18px);
+}
+main > :is(.experience, .skills) {
+  padding-bottom: clamp(35px, 3vw, 60px);
+}
+.position, .discipline {
+  border-top: 1px solid var(--rule);
+  scroll-margin-top: 24px;
+}
+.position {
+  display: grid;
+  grid-template-columns: 28% 1fr;
+  gap: 7%;
+  padding: clamp(40px, 4vw, 82px) 1.6%;
+  align-items: center;
+}
+.jobText, .disciplines {
+  max-width: 980px;
+}
+.position h2, .discipline h2 {
+  font-size: clamp(33px, 3.05vw, 63px);
+  letter-spacing: -0.04em;
+  text-wrap: balance;
+  line-height: 1.06;
+}
+.position h3, .application a {
+  font: 700 clamp(16px, 1.25vw, 24px)/1.32 "DM Sans Variable", sans-serif;
+  letter-spacing: -0.02em;
+  margin-top: 0.45em;
+}
+.position p, .discipline p, .discipline dd {
+  font-size: clamp(16px, 1.07vw, 21px);
+  line-height: 1.59;
+  margin: 0.95em 0 0;
+  max-width: 67ch;
+  text-wrap: pretty;
+}
+.position p + p {
+  margin-top: 0.54em;
+}
+.jobMeta {
+  display: flex;
+  gap: 8px 1.3em;
+  align-items: center;
+  flex-wrap: wrap;
+  margin-bottom: clamp(10px, 1vw, 22px);
+  color: var(--muted);
+}
+.jobMeta small {
+  font-size: clamp(12px, 0.86vw, 16px);
+}
+.jobMeta small:first-child {
+  color: var(--ink);
+}
+.jobMeta small + small {
+  border-left: 1px solid var(--rule);
+  padding-left: 1.3em;
+}
+.jobText strong {
+  font-weight: 730;
+  color: var(--ink);
+  background: linear-gradient(color-mix(in srgb, var(--lit) 22%, transparent) 0 0) left 94% / 100% 38% no-repeat;
+}
+.jobArt {
+  position: relative;
+  width: 95%;
+  max-width: 455px;
+  rotate: -4deg;
+  transition: rotate 0.55s, scale 0.55s;
+  filter: drop-shadow(0 2px 2px #1e160e24) drop-shadow(0 9px 10px #21130516);
+}
+.position:nth-child(even) .jobArt {
+  rotate: 3deg;
+}
+.position:hover .jobArt {
+  rotate: 0deg;
+  scale: 1.025;
+}
+.perforation {
+  background: #fffaf0;
+  padding: 4.5%;
+  /* Opposing rows of half-circles leave a real cut edge on each side. */
+  mask:
+    radial-gradient(circle 3px at top, transparent 80%, black) top / 5% 100% repeat-x,
+    radial-gradient(circle 3px at bottom, transparent 80%, black) bottom / 5% 100% repeat-x,
+    radial-gradient(circle 3px at left, transparent 80%, black) left / 100% 7.14% repeat-y,
+    radial-gradient(circle 3px at right, transparent 80%, black) right / 100% 7.14% repeat-y;
+  mask-composite: intersect;
+}
+.engraving {
+  display: block;
+  aspect-ratio: 3/2;
+  background: url(/experience-prints.webp) left top / 201% auto;
+}
+#purplotus .engraving, .print-purplotus .engraving { background-position: right top; }
+#freelance .engraving, .print-freelance .engraving { background-position: left bottom; }
+#design .engraving, .print-design .engraving { background-position: right bottom; }
+.jobArt svg {
+  width: 45%;
+  position: absolute;
+  right: -19%;
+  bottom: -3%;
+  color: var(--ink);
+  opacity: 0.78;
+  rotate: -12deg;
+  font: 500 15px var(--type);
+  letter-spacing: 0.06em;
+  pointer-events: none;
+}
+.workNext {
+  margin-top: 12px;
+  padding-block: 12px;
+  gap: 8px;
+  font-size: clamp(16px, 1.15vw, 22px);
+  font-weight: 700;
+}
+.workNext svg, .application svg:not(.processSketch) {
+  color: var(--lit);
+}
+.workPreview {
+  margin-inline: var(--side);
+  border-top: 1px solid var(--rule);
+  padding-block: clamp(42px, 5vw, 96px);
+  display: grid;
+  grid-template-columns: 48% 44%;
+  gap: 8%;
+  align-items: center;
+}
+.workPreview h2 {
+  font-size: clamp(44px, 4.8vw, 105px);
+}
+.workPreview p {
+  margin-bottom: 0;
+  max-width: 49ch;
+}
+.printStack {
+  aspect-ratio: 2 / 1;
+  isolation: isolate;
+  position: relative;
+}
+.printStack .jobArt {
+  display: block;
+  position: absolute;
+  width: 53%;
+  left: 2%;
+  top: 6%;
+  rotate: -13deg;
+  transition: rotate .42s, scale .42s, translate .42s;
+}
+.printStack .perforation {
+  display: block;
+}
+.printStack .print-purplotus { left: 21%; top: -6%; rotate: 3deg; }
+.printStack .print-freelance { left: 46%; top: 12%; rotate: 15deg; }
+.printStack .print-design { left: 23%; top: 33%; rotate: -5deg; }
+.printStack .jobArt:is(:hover,:focus-visible) {
+  z-index: 1;
+  scale: 1.08;
+  translate: 0 -8%;
+  rotate: 0deg;
+}
+@media (max-width: 760px) {
+  .workPreview {
+    grid-template-columns: 1fr;
+    gap: 32px;
+    padding-bottom: 68px;
+  }
+  .printStack { width: min(92%, 440px); margin: auto; }
+}
+.skillsLayout {
+  display: grid;
+  grid-template-columns: 29% minmax(0, 1fr);
+  gap: 8%;
+  align-items: start;
+}
+.skillIndex {
+  position: sticky;
+  top: 36px;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+}
+.skillIndex a {
+  border-top: 1px solid var(--rule);
+  font-size: clamp(16px, 1.27vw, 26px);
+  font-weight: 650;
+  padding: 1.2em 0;
+  gap: 1em;
+  line-height: 1.22;
+  letter-spacing: -0.025em;
+}
+.skillIndex small {
+  font-size: 0.69em;
+  opacity: 0.76;
+}
+.skillIndex a svg {
+  flex: none;
+  margin-left: auto;
+  opacity: 0;
+  transform: translateX(-12px);
+  transition: opacity 0.3s, transform 0.3s;
+}
+.skillIndex a:is([aria-current], :hover) {
+  color: color-mix(in srgb, var(--lit) 85%, var(--ink));
+}
+.skillIndex a:is([aria-current], :hover) svg {
+  opacity: 1;
+  transform: none;
+}
+.discipline {
+  padding-block: clamp(26px, 2.6vw, 58px) clamp(54px, 5vw, 100px);
+}
+.discipline dl {
+  margin: clamp(22px, 1.6vw, 34px) 0;
+}
+.discipline dl > div {
+  display: grid;
+  grid-template-columns: 8.2em 1fr;
+  gap: 15px;
+  padding: 0.5em 0;
+  font-size: clamp(16px, 1.07vw, 21px);
+}
+.discipline dt {
+  font: 500 0.8em/1.6 var(--type);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  padding-top: 0.24em;
+  color: var(--muted);
+}
+.discipline dd {
+  margin: 0;
+  font-weight: 550;
+}
+.application {
+  border-left: 2px solid var(--lit);
+  padding-left: clamp(16px, 1.6vw, 32px);
+}
+.application a {
+  margin: 0;
+}
+.application p {
+  margin-top: 0.5em;
+}
+@media (max-width: 920px) {
+  .position {
+    padding-inline: 0;
+  }
+  .jobArt { width: 100%; }
+  .skillsLayout { gap: 5%; }
+  .discipline dl > div { grid-template-columns: 6.8em 1fr; }
+}
+@media (max-width: 760px) {
+  .skillsLayout { display: block; }
+  .skillIndex {
+    flex-direction: row;
+    gap: 22px;
+    margin-inline: calc(-1 * var(--side));
+    padding-inline: var(--side);
+    top: 0;
+    background: var(--paper);
+    overflow-x: auto;
+    scrollbar-width: none;
+    border-block: 1px solid var(--rule);
+  }
+  .skillIndex a {
+    flex: none;
+    border: 0;
+    font-size: 15px;
+    padding-block: 16px;
+    gap: 8px;
+  }
+  .skillIndex a[aria-current] {
+    box-shadow: inset 0 -2px var(--lit);
+  }
+  .skillIndex a svg { display: none; }
+  .skillIndex a:focus-visible { outline-offset: -2px; }
+  .discipline { scroll-margin-top: 54px; }
+  .discipline:first-child { border: 0; }
+  .discipline dl { margin: 12px 0 20px; }
+  .discipline dl > div { display: block; }
+  .discipline dt { margin-bottom: 5px; }
+  .discipline dd, .discipline p { font-size: 15px; }
+  .position {
+    grid-template-columns: 1fr;
+    gap: 32px;
+    padding-block: 34px 42px;
+  }
+  .jobArt {
+    width: min(70%, 310px);
+    margin-inline: auto;
+  }
+  .jobMeta {
+    column-gap: 12px;
+  }
+  .jobMeta small { font-size: 11px; }
+  .jobMeta small + small { padding-left: 12px; }
+  .pageHeading .btn {
+    padding: 10px;
+    font-size: 13px;
+  }
+}
+@media (max-width: 360px) {
+  .pageHeading .btn {
+    padding: 9px 7px;
+    gap: 4px;
+  }
+}

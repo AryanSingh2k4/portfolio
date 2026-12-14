@@ -9,7 +9,7 @@
 }
 .buildNote {
   margin: 0 0.5em 0 0;
-  font: 650 clamp(25px, 2.36vw, 55px)/1.05 var(--pen);
+  font: 650 clamp(24px, 2vw, 39px)/1.05 var(--pen);
   transform: rotate(-3deg);
   color: var(--ink);
 }
@@ -50,18 +50,13 @@
   .collectionTitle {
     align-items: start;
     flex-direction: column;
-    gap: 0;
-    margin-bottom: 26px;
+    gap: 12px;
+    margin-bottom: 28px;
   }
   .buildNote {
     font-size: clamp(19px, 5.8vw, 28px);
     transform: rotate(-2deg);
   }
-}
-.collection h1 {
-  font-size: clamp(70px, 7vw, 136px);
-  margin-bottom: 0;
-  line-height: 1;
 }
 .collection .filters {
   margin: clamp(16px, 1.5vw, 30px) 0 clamp(28px, 2.3vw, 46px);
