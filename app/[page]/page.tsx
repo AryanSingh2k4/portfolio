@@ -1,7 +1,7 @@
 import { experience, skills } from "../data";
 import { CopyEmail, Resume } from "../shell";
 import ContactForm from "../contact-form";
-import { motto } from "../notes";
+import Postcard from "../postcard";
 import { Socials, mail } from "../social";
 import Title from "../title";
 import Scene from "../scene";
@@ -95,12 +95,7 @@ export default async function Page({ params }: Props) {
       )}
       {page === "about" && (
         <div className="story">
-          <figure className="lead">
-            <div />
-            <figcaption className="hand" lang="la">
-              {motto}
-            </figcaption>
-          </figure>
+          <Postcard />
           <article className="lead">
             <h3>Hi, I’m Aryan.</h3>
             <p>

@@ -89,9 +89,7 @@ export default function Gallery() {
           <button onClick={() => update("All", "")}>Clear filters</button>
         )}
       </div>
-      {!!matches.length && (
-        <Stories key={filter + ":" + q} items={matches} paused={paused} />
-      )}
+      {!!matches.length && <Stories items={matches} />}
     </div>
   );
 }

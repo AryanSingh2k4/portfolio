@@ -14,6 +14,14 @@ function currentScene() {
   return document.documentElement.dataset.scene || themeOptions[0];
 }
 
+export function updateSharedUrl() {
+  const url = new URL(location.href);
+  if (!url.searchParams.has("scene") && !url.searchParams.has("sky")) return;
+  const { scene, sky } = document.documentElement.dataset;
+  url.searchParams.set("scene", scene || "coder");
+  url.searchParams.set("sky", sky || "day");
+  history.replaceState(null, "", url);
+}
 function apply(scene: string) {
   if (!themeOptions.includes(scene)) return;
   document.documentElement.dataset.scene = scene;
@@ -22,6 +30,7 @@ function apply(scene: string) {
   } catch {
     // Storage can be disabled. The current page still uses the chosen scene.
   }
+  updateSharedUrl();
   window.dispatchEvent(new Event(changeEvent));
 }
 

@@ -14,10 +14,16 @@ import {
   Check,
   MapPin,
   Images,
+  Link2,
+  Dices,
 } from "lucide-react";
 import Sound from "./sound";
-import { themeOptions } from "./themes";
-import { transition, useSceneChoice } from "./use-scene-choice";
+import { themeOptions, thumbnail } from "./themes";
+import {
+  transition,
+  useSceneChoice,
+  updateSharedUrl,
+} from "./use-scene-choice";
 import { Socials, mail } from "./social";
 const pages = ["Home", "Projects", "Experience", "Skills", "About"];
 export function changeTheme() {
@@ -27,13 +33,58 @@ export function changeTheme() {
     try {
       localStorage.sky = root.dataset.sky;
     } catch {}
+    updateSharedUrl();
   }
   transition(flip);
+}
+function SceneShare() {
+  const [copied, setCopied] = useState(false);
+  const [manual, setManual] = useState("");
+  const timer = useRef<number | undefined>(undefined);
+  useEffect(() => () => window.clearTimeout(timer.current), []);
+  async function copy() {
+    const link = new URL(location.href);
+    const { scene, sky } = document.documentElement.dataset;
+    link.searchParams.set("scene", scene || "coder");
+    link.searchParams.set("sky", sky || "day");
+    try {
+      await navigator.clipboard.writeText(link.href);
+      setCopied(true);
+      window.clearTimeout(timer.current);
+      timer.current = window.setTimeout(() => setCopied(false), 2300);
+    } catch {
+      setManual(link.href);
+    }
+  }
+  return (
+    <>
+      <button type="button" onClick={copy}>
+        {copied ? <Check size={16} /> : <Link2 size={17} />}
+        <span aria-live="polite">
+          {copied ? "Link copied" : "Copy page with scene"}
+        </span>
+      </button>
+      {manual && (
+        <input
+          aria-label="Page link"
+          readOnly
+          autoFocus
+          onFocus={(e) => e.target.select()}
+          value={manual}
+        />
+      )}
+    </>
+  );
 }
 function ScenePicker() {
   const [active, select] = useSceneChoice();
   const trigger = useRef<HTMLButtonElement>(null);
   const popover = useRef<HTMLDivElement>(null);
+  function choose(name: string) {
+    select(name);
+    popover.current?.hidePopover();
+    trigger.current?.focus({ preventScroll: true });
+  }
   return (
     <>
       <button
@@ -69,18 +120,26 @@ function ScenePicker() {
                 key={name}
                 className={"choice " + name}
                 aria-pressed={active === name}
-                style={{ backgroundImage: "url(/" + name + "-thumb.webp)" }}
-                onClick={() => {
-                  select(name);
-                  popover.current?.hidePopover();
-                  trigger.current?.focus({ preventScroll: true });
-                }}
+                style={thumbnail(name)}
+                onClick={() => choose(name)}
               >
                 {name}
                 {active === name && <Check size={16} />}
               </button>
             ),
           )}
+        </div>
+        <div className="sceneTools">
+          <button
+            type="button"
+            onClick={() => {
+              const others = themeOptions.filter((item) => item !== active);
+              choose(others[Math.floor(Math.random() * others.length)]);
+            }}
+          >
+            <Dices size={17} /> Surprise me
+          </button>
+          <SceneShare key={active} />
         </div>
       </div>
     </>

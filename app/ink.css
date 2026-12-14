@@ -345,8 +345,7 @@ nav a:hover {
 h1,
 h2,
 h3,
-p,
-figure {
+p {
   margin: 0;
 }
 h1,
@@ -776,25 +775,6 @@ details > div {
   gap: 7vw;
   align-items: start;
 }
-figure {
-  background: #fffaf0;
-  box-shadow: 0 8px 30px #0002;
-  padding: 1.2vw;
-  rotate: -3deg;
-}
-figure div {
-  background: url("/coder.webp") 95% 50% / cover;
-  aspect-ratio: 1;
-}
-[data-sky="night"] figure div {
-  background-image: url("/coder-night.webp");
-}
-figcaption.hand {
-  color: #241c18;
-  justify-content: center;
-  margin: 12px 0;
-  font-size: clamp(26px, 2.8vw, 60px);
-}
 .education {
   grid-column: 1/-1;
   margin-top: 0;
@@ -888,11 +868,6 @@ figcaption.hand {
   }
   .story {
     gap: 50px;
-  }
-  figure {
-    width: 84%;
-    margin: auto;
-    padding: 14px;
   }
   .personal .buttons {
     gap: 15px;
@@ -1177,12 +1152,6 @@ main > .collection {
     pointer-events: none;
   }
 }
-[data-scene="knight"] figure div {
-  background-image: url(/knight.webp);
-}
-[data-scene="knight"][data-sky="night"] figure div {
-  background-image: url(/knight-night.webp);
-}
 [data-scene="knight"] .btn:hover:not(.ghost),
 [data-scene="knight"] .talk:hover {
   background: #ab241f;
@@ -1225,7 +1194,7 @@ main > .collection {
   --painting: url(/alchemist-night.webp);
 }
 [data-scene]:not(:where([data-scene="coder"], [data-scene="knight"])) {
-  :is(.sunset, .midnight, figure div) {
+  :is(.sunset, .midnight) {
     background-image: var(--painting);
   }
   .scroll svg {

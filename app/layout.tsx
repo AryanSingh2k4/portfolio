@@ -21,7 +21,20 @@ export default function Root({ children }: { children: React.ReactNode }) {
       <body>
         <script
           dangerouslySetInnerHTML={{
-            __html: `try{const theme=document.documentElement.dataset;theme.sky=localStorage.sky==='night'?'night':'day';theme.scene=${JSON.stringify(themeOptions)}.includes(localStorage.scene)?localStorage.scene:'coder'}catch{}`,
+            __html: `(()=>{
+              const theme=document.documentElement.dataset;
+              const scenes=${JSON.stringify(themeOptions)};
+              const params=new URLSearchParams(location.search);
+              const scene=params.get("scene"),sky=params.get("sky");
+              theme.scene="coder";
+              theme.sky="day";
+              try {
+                if(scenes.includes(localStorage.scene))theme.scene=localStorage.scene;
+                if(localStorage.sky==="night")theme.sky="night";
+              } catch {}
+              if(scenes.includes(scene))theme.scene=scene;
+              if(sky==="day"||sky==="night")theme.sky=sky;
+            })()`,
           }}
         />
         <a className="skipLink" href="#main">

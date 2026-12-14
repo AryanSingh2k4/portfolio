@@ -1,0 +1,125 @@
+.postcard {
+  position: relative;
+  width: 100%;
+  display: block;
+  container-type: inline-size;
+  perspective: 1500px;
+  text-align: left;
+}
+.postcardPaper {
+  rotate: -3deg;
+  aspect-ratio: 1 / 1.13;
+  display: block;
+  position: relative;
+  transform-style: preserve-3d;
+  transition:
+    transform 0.78s cubic-bezier(0.2, 0.73, 0.27, 1),
+    rotate 0.55s;
+}
+.postcard:hover .postcardPaper {
+  rotate: -1deg;
+}
+.postcard[aria-expanded="true"] .postcardPaper {
+  transform: rotateY(180deg);
+  rotate: 2deg;
+}
+.printFront,
+.printBack {
+  padding: 3.7%;
+  background: #fffaf0;
+  color: #241c18;
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  backface-visibility: hidden;
+  border-radius: 2px;
+  box-shadow:
+    0 2px 6px #2716061a,
+    0 14px 34px -9px #27160644;
+}
+.printPicture {
+  aspect-ratio: 1;
+  background: var(--painting, url(/coder.webp)) 90% center/cover;
+}
+[data-sky="night"] .printPicture {
+  background-image: var(--painting, url(/coder-night.webp));
+}
+[data-scene="knight"] .printPicture {
+  background-image: url(/knight.webp);
+}
+[data-scene="knight"][data-sky="night"] .printPicture {
+  background-image: url(/knight-night.webp);
+}
+.printCaption.hand {
+  color: #241c18;
+  font-size: 8.5cqw;
+  margin: auto;
+  line-height: 1;
+}
+.printBack {
+  transform: rotateY(180deg);
+  padding: 7%;
+  justify-content: space-between;
+  background:
+    repeating-linear-gradient(0deg, #96714c08 0 1px, transparent 1px 4px),
+    #f9f0d9;
+}
+.postmark {
+  position: relative;
+  font: 500 3.3cqw/1.6 var(--type);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.stamp {
+  width: 24cqw;
+  aspect-ratio: 1.23;
+  rotate: 5deg;
+  background: var(--day-print) 91% 50% / cover;
+  border: 1.3cqw solid white;
+  outline: 1px dashed #73594380;
+}
+[data-sky="night"] .stamp {
+  background-image: var(--night-print);
+}
+.postmark svg {
+  position: absolute;
+  right: 9cqw;
+  opacity: 0.73;
+  rotate: -14deg;
+  top: 5cqw;
+  width: 39cqw;
+  color: #50252b;
+}
+.postMessage {
+  font: 560 7.2cqw/1.07 var(--pen);
+  rotate: -2deg;
+}
+.signature {
+  font:
+    400 8cqw/1 "Permanent Marker",
+    cursive;
+  align-self: end;
+  rotate: -6deg;
+  color: #96321d;
+}
+.flipHint {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 7cqw;
+  font: 500 clamp(12px, 3cqw, 18px) var(--type);
+}
+.postcard:hover .flipHint svg {
+  transform: rotate(60deg);
+}
+@media (max-width: 900px) {
+  .postcard {
+    width: min(84%, 420px);
+    margin: auto;
+  }
+}

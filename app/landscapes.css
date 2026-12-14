@@ -142,7 +142,7 @@ nav.expanded {
 :root[data-scene="temple"] {
   --lit: #b61126;
   --paper: #f7f0e6;
-  --sky: #eddbc8;
+  --sky: #f6ddc5;
   --ink: #211d1b;
   --painting: url(/temple.webp);
   --glow: #ff676a;
@@ -152,14 +152,14 @@ nav.expanded {
 :root[data-scene="temple"][data-sky="night"] {
   --lit: #ff5b61;
   --paper: #161515;
-  --sky: #151415;
+  --sky: #030303;
   --ink: #f7ece1;
   --painting: url(/temple-night.webp);
 }
 :root[data-scene="beacon"] {
   --lit: #09665e;
   --paper: #f7f2e6;
-  --sky: #fae9cb;
+  --sky: #fee8cd;
   --ink: #112d38;
   --painting: url(/beacon.webp);
   --glow: #88e0c6;
@@ -169,14 +169,14 @@ nav.expanded {
 :root[data-scene="beacon"][data-sky="night"] {
   --lit: #83dcca;
   --paper: #101f2b;
-  --sky: #021d35;
+  --sky: #011c32;
   --ink: #fff1dc;
   --painting: url(/beacon-night.webp);
 }
 :root[data-scene="orbit"] {
   --lit: #704287;
   --paper: #f9f1eb;
-  --sky: #f3e3d4;
+  --sky: #f8ddc3;
   --ink: #2d2138;
   --painting: url(/orbit.webp);
   --glow: #d3afff;
@@ -186,7 +186,7 @@ nav.expanded {
 :root[data-scene="orbit"][data-sky="night"] {
   --lit: #d7b0ff;
   --paper: #191421;
-  --sky: #21102f;
+  --sky: #1f0c30;
   --ink: #fff2e6;
   --painting: url(/orbit-night.webp);
 }
@@ -228,13 +228,15 @@ nav.expanded {
   .midnight {
     mask-image: linear-gradient(transparent, black 12%);
   }
-  /* Keep the left rim of the red sun clear of the name as the image scales. */
-
+  .land {
+    aspect-ratio: 1942 / 809;
+  }
+  /* Keep the sun clear of the name, and stop zooming at the print's native width. */
   @media (min-width: 701px) and (min-aspect-ratio: 11/10) {
     .cover .land {
-      width: clamp(100%, 208svh, 119%);
-      left: 51%;
-      transform: translateX(-51%);
+      width: clamp(100%, min(208svh, 1942px), 119%);
+      left: 50%;
+      transform: translateX(-50%);
     }
   }
   @media (max-width: 700px) {
@@ -255,9 +257,6 @@ nav.expanded {
     background: var(--terminal);
     color: var(--glow);
   }
-  figure div {
-    background-position: 89% center;
-  }
 }
 @media (max-width: 340px) {
   .utilities {
@@ -268,5 +267,46 @@ nav.expanded {
   }
   .sign {
     font-size: 29px;
+  }
+}
+#sceneMenu {
+  padding-bottom: 6px;
+}
+.pickerGrid .choice,
+.sceneChoices button span {
+  background-image: var(--day-print);
+}
+[data-sky="night"] :is(.pickerGrid .choice, .sceneChoices button span) {
+  background-image: var(--night-print);
+}
+.sceneTools {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  margin-top: 15px;
+  border-top: 1px solid var(--rule);
+  padding-top: 4px;
+}
+.sceneTools button {
+  font-size: 14px;
+  gap: 6px;
+  min-height: 41px;
+}
+.sceneTools button svg {
+  color: var(--lit);
+}
+.sceneTools input {
+  width: 100%;
+  padding: 8px;
+  font-size: 16px;
+}
+@media (max-width: 406px) {
+  .sceneTools button {
+    font-size: 12px;
+    gap: 4px;
+  }
+  #sceneMenu {
+    padding-inline: 13px;
   }
 }

@@ -21,7 +21,7 @@ import {
 import { commands, projectFilters, response } from "./commands";
 import { notes } from "./notes";
 import { changeTheme } from "./shell";
-import { themeOptions } from "./themes";
+import { themeOptions, thumbnail } from "./themes";
 import { useSceneChoice } from "./use-scene-choice";
 import { info } from "./data";
 import { github } from "./social";
@@ -445,9 +445,7 @@ export default function Terminal() {
               aria-pressed={name === active}
               onClick={() => shortcut(name)}
             >
-              <span
-                style={{ backgroundImage: "url(/" + name + "-thumb.webp)" }}
-              >
+              <span style={thumbnail(name)}>
                 {name === active && <Check size={16} />}
               </span>
               {name}
