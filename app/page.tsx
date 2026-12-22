@@ -29,7 +29,7 @@ export default function Home() {
             <path d="M4 22Q95 1 331 9Q196 8 72 24" />
           </svg>
           <div className="role lead">
-            AI <i /> Cybersecurity <i /> Web Development
+            I work across AI, cybersecurity and web development, and contribute to open source.
           </div>
           <div className="buttons lead">
             <Link className="btn" href="/projects">
