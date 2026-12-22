@@ -78,6 +78,12 @@
     "fork": false
   },
   {
+    "name": "models.dev",
+    "language": "TypeScript",
+    "homepage": "https://models.dev",
+    "fork": true
+  },
+  {
     "name": "NexusSecure",
     "language": "TypeScript",
     "homepage": "https://nexus-secure-admin-dashboard.vercel.app",

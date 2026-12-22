@@ -111,24 +111,30 @@ export const info: Record<string, string[]> = {
   ],
   NexusSecure: [
     "NexusSecure",
-    "Forks",
+    "Open source",
     "A collaborative threat intelligence platform.",
   ],
   "opencode-mobile": [
     "OpenCode Mobile",
-    "Forks",
+    "Open source",
     "Mobile clients for OpenCode.",
   ],
   PhishAware: [
     "PhishAware",
-    "Forks",
+    "Open source",
     "An educational platform for phishing awareness.",
   ],
-  register: ["is-a.dev", "Forks", "Community subdomain registration."],
+  register: ["is-a.dev", "Open source", "Community subdomain registration."],
   "Study-Quest": [
     "Study Quest",
-    "Forks",
+    "Open source",
     "A Windows study tracker with streaks and progress history.",
+  ],
+  "models.dev": [
+    "models.dev",
+    "Open source",
+    "An open-source database of AI models. I regularly contribute new provider models, their reasoning controls and pricing.",
+    "TypeScript · TOML",
   ],
 };
 export const experience = [

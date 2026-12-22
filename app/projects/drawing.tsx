@@ -214,6 +214,7 @@ const colors: Record<string, string[]> = {
   PhishAware: ["#22436a", "#447f9d", "#98c9dd"],
   register: ["#962f2b", "#ce5e36", "#ffbc7d"],
   "Study-Quest": ["#3b264f", "#86679b", "#e2b0cd"],
+  "models.dev": ["#263340", "#4f6b7d", "#c3dde4"],
 };
 
 export function Stage({ id, children }: { id: string } & Layer) {

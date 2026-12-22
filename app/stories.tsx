@@ -63,7 +63,7 @@ export function Stories({ items = featured }: { items?: typeof repos }) {
               <ProjectArt id={r.name} />
             </a>
             <small>
-              {type === "Forks" ? "Fork" : type}
+              {type}
               {(stack || r.language) && "  /  " + (stack || r.language)}
             </small>
             <h3>{name}</h3>

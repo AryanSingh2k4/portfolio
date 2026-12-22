@@ -10,7 +10,7 @@ A hand-illustrated personal portfolio for Aryan Singh: AI, cybersecurity, and we
 - **Seven illustrated worlds** — coder, knight, ronin, alchemist, temple, beacon, and orbit — each with a day and night version.
 - **Scene-aware motion** — falling blossoms, drifting maple leaves, waterfalls, lighthouse beams, starlight, birds, and alchemy bubbles drawn on canvas over the artwork.
 - **Interactive terminal** — a working command line with history, navigation commands, and hidden mini-programs.
-- **Project archive** — 26 projects with custom SVG illustrations, category filters, search, and live/source links.
+- **Project archive** — 27 projects with custom SVG illustrations, category filters, search, and live/source links.
 - **Experience, skills, and story pages** — metrics-led work history, an illustrated skills index, and a personal note.
 - **Small details** — a flipping postcard, generated postage stamp, scene picker with thumbnails, and an optional generative Web Audio soundtrack.
 - **Shareable state** — scene and light preference are stored locally and can be shared with `?scene=temple&sky=night`.

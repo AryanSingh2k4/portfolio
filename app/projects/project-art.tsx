@@ -4,7 +4,7 @@ import { Conversation, Reservation, Review, Scan } from "./featured";
 import { Dictate, Agents, Jobs, Tree } from "./engineering";
 import { Drift, Transfer, Portfolio } from "./devices";
 import { Shopping, Ticket } from "./commerce";
-import { MapScene, Calendar, Inbox } from "./services";
+import { MapScene, Calendar, Inbox, Registry } from "./services";
 function Workflow({ id }: { id: string }) {
   switch (id) {
     case "careflow":
@@ -49,6 +49,8 @@ function Workflow({ id }: { id: string }) {
     case "PhishAware":
     case "register":
       return <Inbox domain={id === "register"} />;
+    case "models.dev":
+      return <Registry />;
   }
 }
 function ProjectArt({ id }: { id: string }) {

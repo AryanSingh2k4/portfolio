@@ -14,6 +14,8 @@ import {
   Flame,
   Check,
   Mail,
+  Database,
+  GitPullRequest,
 } from "lucide-react";
 import {
   T,
@@ -389,6 +391,54 @@ export function Inbox({ domain }: { domain: boolean }) {
         <Result x={128} y={189} size={20} color={mint} />
         <T x={157} y={204} size={15.5} c={white}>
           {domain ? "Approved · DNS updated" : "Suspicious sender"}
+        </T>
+      </Reveal>
+    </>
+  );
+}
+
+export function Registry() {
+  return (
+    <>
+      <g transform="rotate(-6 197 126)">
+        <Surface x={51} y={38} w={283} h={166} c={tint} />
+      </g>
+      <Surface x={43} y={34} w={304} h={168} />
+      <Database x={63} y={50} size={18} color={accent} />
+      <T x={89} y={64} size={15} c={accent}>
+        Model registry
+      </T>
+      <T x={258} y={63} mono size={12} c={gray}>
+        models.dev
+      </T>
+      <Rule x={44} y={79} w={302} />
+      <T x={63} y={99} mono size={12.5} c={gray}>
+        providers/tokenharbor
+      </T>
+      <Reveal>
+        <rect x={62} y={108} width={264} height={26} rx={5} fill="#e8eef3" />
+        <T x={74} y={125} mono size={12.5}>
+          deepseek-v4.1-flash-1214
+        </T>
+        <Check x={303} y={115} size={15} color="#177454" />
+        <rect x={62} y={138} width={264} height={26} rx={5} fill="#e8eef3" />
+        <T x={74} y={155} mono size={12.5}>
+          deepseek-v4.1-flash-1214-fast
+        </T>
+        <Check x={303} y={145} size={15} color="#177454" />
+      </Reveal>
+      <Surface x={109} y={174} w={257} h={49} c={shade} />
+      <g className="fxUntil">
+        <GitPullRequest x={127} y={188} size={20} color={mint} />
+        <T x={156} y={204} c={white}>
+          Adding provider…
+        </T>
+        <Route x={314} y={196} />
+      </g>
+      <Reveal late>
+        <Done x={128} y={189} c={mint} />
+        <T x={157} y={204} size={15.5} c={white}>
+          Merged into models.dev
         </T>
       </Reveal>
     </>

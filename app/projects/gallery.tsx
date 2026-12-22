@@ -4,7 +4,7 @@ import { Search, Pause, Play } from "lucide-react";
 import { Stories } from "../stories";
 import { info } from "../data";
 import repos from "../repos.json";
-const categories = ["All", "AI", "Security", "Web", "Mobile", "Forks"];
+const categories = ["All", "AI", "Security", "Web", "Mobile", "Open source"];
 const catalogue = Object.keys(info).map((id) =>
   repos.find((r) => r.name === id)!,
 );
