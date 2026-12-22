@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { info, skills, experience } from "./data";
-import { mail, github, linkedin } from "./social";
+import { mail, github, linkedin, discord } from "./social";
 
 export const commands = [
   "ls",
@@ -84,6 +84,10 @@ export function response(command: string) {
           ·{" "}
           <a href={linkedin} target="_blank">
             LinkedIn ↗
+          </a>{" "}
+          ·{" "}
+          <a href={discord} target="_blank">
+            Discord ↗
           </a>
         </>
       );
