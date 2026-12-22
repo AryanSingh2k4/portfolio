@@ -2,7 +2,7 @@
   {
     "name": "aethrflow",
     "language": "Rust",
-    "homepage": null,
+    "homepage": "https://aethrflowgg.vercel.app",
     "fork": false
   },
   {
@@ -158,7 +158,7 @@
   {
     "name": "vulcan",
     "language": "TypeScript",
-    "homepage": null,
+    "homepage": "https://vulcan-gg.vercel.app",
     "fork": false
   },
   {
