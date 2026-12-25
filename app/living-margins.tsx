@@ -30,6 +30,14 @@ const motifs = {
       <circle cx="28" cy="17" r="2" fill="currentColor"/>
     </g>
   ),
+  winterfell: (
+    <g fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round">
+      {[0, 60, 120, 180, 240, 300].map(angle => (
+        <path key={angle} transform={"rotate(" + angle + " 16 16)"}
+          d="M16 16V2m-4 3 4 4 4-4" />
+      ))}
+    </g>
+  ),
   orbit: (
     <path fill="currentColor" d="M16 0q1 15 13 16Q17 17 16 32 14 17 2 16 15 15 16 0"/>
   ),

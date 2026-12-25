@@ -397,6 +397,20 @@ export default function Scene() {
         ctx.restore();
         return;
       }
+      if (scene === "winterfell") {
+        ctx.save();
+        ctx.fillStyle = "#fff";
+        for (const [a, b, z, f] of sparks) {
+          const x = a + 0.02 * Math.sin(s * (0.4 + z) + f * 12) + vx * z * 0.03;
+          const y = (b + s * (0.035 + z * 0.07)) % 1;
+          ctx.globalAlpha = (0.3 + 0.6 * z) * (x < 0.46 ? 0.3 : 1);
+          ctx.beginPath();
+          ctx.arc(x * w, y * h, 0.6 + z * 1.7, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        ctx.restore();
+        return;
+      }
       // Motes bend around the pointer, with nearer flecks moving faster.
       for (const [a, b, z, f] of sparks) {
         const x = ((a + s * (0.009 + 0.029 * z)) % 1) * w,

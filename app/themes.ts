@@ -7,6 +7,7 @@ export const themeOptions = [
   "temple",
   "beacon",
   "orbit",
+  "winterfell",
 ];
 
 export function thumbnail(name: string) {

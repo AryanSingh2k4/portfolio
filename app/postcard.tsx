@@ -20,6 +20,8 @@ const messages: Record<string, string> = {
     "There’s a little bit of code just for the maple leaves. Move your cursor through them on the home page.",
   beacon:
     "My favorite part of Drop Line is the last inch. A file leaves one screen and turns up on the one right beside it.",
+  winterfell:
+    "Winter is coming. I’d like to know whether the backup works before the first snow falls.",
   orbit:
     "I like the questions that survive a successful demo. What happens on the fifty-first query?",
 };

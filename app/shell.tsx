@@ -124,7 +124,7 @@ function ScenePicker() {
                 style={thumbnail(name)}
                 onClick={() => choose(name)}
               >
-                {name}
+                {name === "winterfell" ? "Game of Thrones" : name}
                 {active === name && <Check size={16} />}
               </button>
             ),

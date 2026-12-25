@@ -106,6 +106,10 @@ nav.expanded {
   outline: 3px solid var(--ink);
   outline-offset: 3px;
 }
+.choice.winterfell {
+  grid-column: 1/-1;
+  text-transform: none;
+}
 .choice.temple {
   grid-column: 1/-1;
   grid-row: 1;
@@ -173,6 +177,31 @@ nav.expanded {
   --ink: #fff1dc;
   --painting: url(/beacon-night.webp);
 }
+:root[data-scene="winterfell"] {
+  --lit: #9b202a;
+  --paper: #faf3e7;
+  --sky: #ffe4c2;
+  --ink: #202e40;
+  --painting: url(/winterfell.webp);
+  --glow: #addefb;
+  --terminal: #152338;
+  --dirTint: #ffb9ac;
+}
+:root[data-scene="winterfell"][data-sky="night"] {
+  --lit: #ff8585;
+  --paper: #101c2b;
+  --sky: #091627;
+  --ink: #eff6ff;
+  --painting: url(/winterfell-night.webp);
+}
+@media (min-width: 701px) {
+  /* Fade the canopy where it meets the hero title. */
+  :root[data-scene="winterfell"] .cover :is(.sunset, .midnight) {
+    background-image:
+      radial-gradient(ellipse 19% 51% at 43% 23%, var(--sky) 45%, transparent),
+      var(--painting);
+  }
+}
 :root[data-scene="orbit"] {
   --lit: #704287;
   --paper: #f9f1eb;
@@ -190,12 +219,12 @@ nav.expanded {
   --ink: #fff2e6;
   --painting: url(/orbit-night.webp);
 }
-:root:is([data-scene="temple"], [data-scene="beacon"], [data-scene="orbit"])
+:root:is([data-scene="temple"], [data-scene="beacon"], [data-scene="orbit"], [data-scene="winterfell"])
   ::selection {
   background: var(--lit);
   color: var(--paper);
 }
-:root:is([data-scene="temple"], [data-scene="beacon"], [data-scene="orbit"]) {
+:root:is([data-scene="temple"], [data-scene="beacon"], [data-scene="orbit"], [data-scene="winterfell"]) {
   --muted: color-mix(in srgb, var(--ink) 79%, var(--paper));
   --rule: color-mix(in srgb, var(--ink) 25%, transparent);
 
@@ -342,6 +371,18 @@ nav.expanded {
     --painting: image-set(
       url("/beacon-night.avif") type("image/avif"),
       url("/beacon-night.webp") type("image/webp")
+    );
+  }
+  :root[data-scene="winterfell"] {
+    --painting: image-set(
+      url("/winterfell.avif") type("image/avif"),
+      url("/winterfell.webp") type("image/webp")
+    );
+  }
+  :root[data-scene="winterfell"][data-sky="night"] {
+    --painting: image-set(
+      url("/winterfell-night.avif") type("image/avif"),
+      url("/winterfell-night.webp") type("image/webp")
     );
   }
   :root[data-scene="orbit"] {
